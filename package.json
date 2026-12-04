@@ -1,0 +1,19 @@
+{
+  "name": "bysightalone-qa",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Selected API and accessibility regression tests for bysightalone.blog",
+  "scripts": {
+    "test": "playwright test --config=playwright.config.js",
+    "test:desktop": "npm test -- --project=desktop-chrome",
+    "test:mobile": "npm test -- --project=mobile-chrome",
+    "test:api": "npm test -- --grep @api --project=desktop-chrome",
+    "test:a11y": "npm test -- --grep @a11y",
+    "test:artwork": "npm test -- --grep @artwork",
+    "test:report": "playwright show-report"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
+    "@playwright/test": "^1.63.0"
+  }
+}
