@@ -1,0 +1,239 @@
+{
+  "date": "2026-12-05",
+  "target": "https://bysightalone.blog",
+  "environment": "Windows Chrome; desktop and mobile touch emulation; one worker; no retries",
+  "sourceMainReviewed": "42a1d590ee357082bb7f8bf8933533d080ea185f",
+  "command": "npx playwright test --config=playwright.config.js --grep '@performance|@tonberry|@artwork' --workers=1",
+  "stats": {
+    "startTime": "2026-12-05T18:48:08.958Z",
+    "duration": 96294.91,
+    "expected": 16,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  },
+  "tests": [
+    {
+      "title": "gallery caption is included in its link name",
+      "project": "desktop-chrome",
+      "status": "expected",
+      "durationMs": 4197,
+      "metrics": {}
+    },
+    {
+      "title": "gallery caption is included in its link name",
+      "project": "mobile-chrome",
+      "status": "expected",
+      "durationMs": 4371,
+      "metrics": {}
+    },
+    {
+      "title": "deck names update with artwork selection",
+      "project": "desktop-chrome",
+      "status": "expected",
+      "durationMs": 5103,
+      "metrics": {}
+    },
+    {
+      "title": "deck names update with artwork selection",
+      "project": "mobile-chrome",
+      "status": "expected",
+      "durationMs": 5033,
+      "metrics": {}
+    },
+    {
+      "title": "NET-01 4G cold load reaches readable, interactive content",
+      "project": "desktop-chrome",
+      "status": "expected",
+      "durationMs": 5008,
+      "metrics": {
+        "loading-profile.json": {
+          "profile": {
+            "latency": 150,
+            "down": 4,
+            "up": 1,
+            "budget": 30000
+          },
+          "readyMs": 4753
+        }
+      }
+    },
+    {
+      "title": "NET-01 4G cold load reaches readable, interactive content",
+      "project": "mobile-chrome",
+      "status": "expected",
+      "durationMs": 3608,
+      "metrics": {
+        "loading-profile.json": {
+          "profile": {
+            "latency": 150,
+            "down": 4,
+            "up": 1,
+            "budget": 30000
+          },
+          "readyMs": 3236
+        }
+      }
+    },
+    {
+      "title": "NET-01 5G cold load reaches readable, interactive content",
+      "project": "desktop-chrome",
+      "status": "expected",
+      "durationMs": 4421,
+      "metrics": {
+        "loading-profile.json": {
+          "profile": {
+            "latency": 30,
+            "down": 20,
+            "up": 5,
+            "budget": 15000
+          },
+          "readyMs": 4167
+        }
+      }
+    },
+    {
+      "title": "NET-01 5G cold load reaches readable, interactive content",
+      "project": "mobile-chrome",
+      "status": "expected",
+      "durationMs": 3731,
+      "metrics": {
+        "loading-profile.json": {
+          "profile": {
+            "latency": 30,
+            "down": 20,
+            "up": 5,
+            "budget": 15000
+          },
+          "readyMs": 3364
+        }
+      }
+    },
+    {
+      "title": "LOAD-01 main pages meet provisional load budgets and record browser metrics",
+      "project": "desktop-chrome",
+      "status": "expected",
+      "durationMs": 15566,
+      "metrics": {
+        "page-loading-metrics.json": [
+          {
+            "path": "/",
+            "readyMs": 4106,
+            "ttfbMs": 359.09999999403954,
+            "domContentLoadedMs": 3669.0999999940395,
+            "loadMs": 4076.5,
+            "resources": 15
+          },
+          {
+            "path": "/writing/",
+            "readyMs": 3631,
+            "ttfbMs": 371.59999999403954,
+            "domContentLoadedMs": 1541.699999988079,
+            "loadMs": 3593.5999999940395,
+            "resources": 21
+          },
+          {
+            "path": "/art/",
+            "readyMs": 6833,
+            "ttfbMs": 771.1999999880791,
+            "domContentLoadedMs": 2534,
+            "loadMs": 6802.4000000059605,
+            "resources": 24
+          },
+          {
+            "path": "/about/",
+            "readyMs": 671,
+            "ttfbMs": 567.8000000119209,
+            "domContentLoadedMs": 624.1999999880791,
+            "loadMs": 627.4000000059605,
+            "resources": 12
+          }
+        ]
+      }
+    },
+    {
+      "title": "LOAD-01 main pages meet provisional load budgets and record browser metrics",
+      "project": "mobile-chrome",
+      "status": "expected",
+      "durationMs": 11318,
+      "metrics": {
+        "page-loading-metrics.json": [
+          {
+            "path": "/",
+            "readyMs": 5028,
+            "ttfbMs": 367.30000001192093,
+            "domContentLoadedMs": 3439.5999999940395,
+            "loadMs": 4998.9000000059605,
+            "resources": 17
+          },
+          {
+            "path": "/writing/",
+            "readyMs": 2668,
+            "ttfbMs": 393.5,
+            "domContentLoadedMs": 1514.9000000059605,
+            "loadMs": 2625.800000011921,
+            "resources": 23
+          },
+          {
+            "path": "/art/",
+            "readyMs": 2098,
+            "ttfbMs": 364.40000000596046,
+            "domContentLoadedMs": 847.9000000059605,
+            "loadMs": 2066.699999988079,
+            "resources": 23
+          },
+          {
+            "path": "/about/",
+            "readyMs": 1110,
+            "ttfbMs": 1034.0999999940395,
+            "domContentLoadedMs": 1070.800000011921,
+            "loadMs": 1073.4000000059605,
+            "resources": 12
+          }
+        ]
+      }
+    },
+    {
+      "title": "Tonberry @tonberry search opens the real image and preview closes with mouse or touch",
+      "project": "desktop-chrome",
+      "status": "expected",
+      "durationMs": 4805,
+      "metrics": {}
+    },
+    {
+      "title": "Tonberry @tonberry search opens the real image and preview closes with mouse or touch",
+      "project": "mobile-chrome",
+      "status": "expected",
+      "durationMs": 4708,
+      "metrics": {}
+    },
+    {
+      "title": "Tonberry @tonberry participates in category filters, reset and the collector deck",
+      "project": "desktop-chrome",
+      "status": "expected",
+      "durationMs": 4081,
+      "metrics": {}
+    },
+    {
+      "title": "Tonberry @tonberry participates in category filters, reset and the collector deck",
+      "project": "mobile-chrome",
+      "status": "expected",
+      "durationMs": 4471,
+      "metrics": {}
+    },
+    {
+      "title": "Tonberry @tonberry returning through homepage navigation keeps one Tonberry inventory entry and marker",
+      "project": "desktop-chrome",
+      "status": "expected",
+      "durationMs": 7279,
+      "metrics": {}
+    },
+    {
+      "title": "Tonberry @tonberry returning through homepage navigation keeps one Tonberry inventory entry and marker",
+      "project": "mobile-chrome",
+      "status": "expected",
+      "durationMs": 6835,
+      "metrics": {}
+    }
+  ]
+}
