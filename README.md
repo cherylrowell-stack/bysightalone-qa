@@ -47,3 +47,13 @@ On 5 December 2026, the Mac production performance retest recorded 6/6 passing e
 Earlier evidence: all five API checks and both keyboard review-search checks passed on 4 December. Full-page accessibility scans reported undersized colour-theme targets; that finding remains recorded as open. Artwork accessible-name mismatches were fixed and subsequent focused regressions passed. Tonberry was restored and verified after deployment. These dated observations do not assert that the entire site is currently defect-free.
 
 Automated axe checks cover supported rules and attach incomplete results requiring manual review. Chrome mobile emulation does not establish physical-device or Safari coverage. Screenshots, traces and generated reports stay local; this public repository contains selected test code, case studies and concise result summaries.
+
+## GitHub Actions
+
+[Smoke and regression](https://github.com/cherylrowell-stack/bysightalone-qa/actions/workflows/qa.yml) runs on pushes to main, pull requests targeting main, and manual dispatch. It installs locked dependencies and Google Chrome on Ubuntu with Node 24, then runs page smoke checks, the public API contracts, artwork-link checks and Tonberry regressions across desktop/mobile projects. API checks execute once on desktop. One worker limits traffic to the live site. CI allows one retry and forbids accidentally committed test.only calls; inspect retries rather than treating a flaky pass as conclusive.
+
+[Performance (manual)](https://github.com/cherylrowell-stack/bysightalone-qa/actions/workflows/performance.yml) is separate. In Actions, select that workflow and choose Run workflow. It repeats performance tests three times on each project with one worker and no retries. Live-site network variability means these results do not gate normal pushes/PRs.
+
+Both workflows retain HTML reports, JUnit results, metric attachments and any failure screenshots/traces as downloadable artifacts for 14 days, including when tests fail. They use read-only repository permissions and no site credentials or deployment steps. Full-page accessibility scans remain available through npm run test:a11y; the known target-size issue is not suppressed or included in this initial smoke/regression gate.
+
+Run the automatic selection locally with `npm run test:ci`. These checks validate the public production site; they do not deploy or preview the code in a pull request, and a site/network outage can fail a run. Workflow structure follows [Playwright CI guidance](https://playwright.dev/docs/ci-intro) and [GitHub workflow syntax](https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-syntax).

@@ -12,7 +12,9 @@
     "test:artwork": "npm test -- --grep @artwork",
     "test:report": "playwright show-report",
     "test:performance": "npm test -- --grep @performance",
-    "test:tonberry": "npm test -- --grep @tonberry"
+    "test:tonberry": "npm test -- --grep @tonberry",
+    "test:smoke": "npm test -- --grep @smoke",
+    "test:ci": "npm test -- --grep \"@smoke|@api|@artwork|@tonberry\" --workers=1"
   },
   "devDependencies": {
     "@axe-core/playwright": "^4.14.1",

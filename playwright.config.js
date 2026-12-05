@@ -7,7 +7,7 @@ module.exports = defineConfig({
   workers: 2,
   retries: process.env.CI ? 1 : 0,
   forbidOnly: !!process.env.CI,
-  reporter: [['list'], ['html', { open: 'never' }]],
+  reporter: [['list'], ['html', { open: 'never' }], ...(process.env.CI ? [['junit', { outputFile: 'test-results/results.xml' }]] : [])],
   use: {
     baseURL: process.env.BASE_URL || 'https://bysightalone.blog',
     navigationTimeout: 30000,
