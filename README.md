@@ -6,6 +6,9 @@ Selected automated tests and case studies covering accessibility, missing-conten
 
 | Area | Checks |
 | --- | --- |
+| Core smoke | Home, Writing, Artwork and About responses/headings/viewport; homepage path destinations and return navigation; article links; real 404 responses and recovery |
+| Writing flows | Review search/platform combinations, empty-state reset, load-more ordering/count, original-link metadata and navigation initialisation |
+| Artwork flows | Search/empty/reset, category toggles, real preview image and destination, mouse/touch close |
 | Public REST API | Discovery, published posts and detail retrieval, pagination, public page slugs, structured errors |
 | Accessibility | Axe scans of Home, Writing, Artwork and About using supported WCAG A/AA rules; review-search keyboard flow |
 | Artwork regression | Captions match accessible names; deck labels stay correct when changing selection; Tonberry search, image loading, filters and navigation |
@@ -19,6 +22,7 @@ Install Node.js and Google Chrome, then run:
 
 ```sh
 npm ci
+npm run test:smoke
 npm run test:api
 npm run test:a11y
 npm run test:artwork
@@ -57,3 +61,11 @@ Automated axe checks cover supported rules and attach incomplete results requiri
 Both workflows retain HTML reports, JUnit results, metric attachments and any failure screenshots/traces as downloadable artifacts for 14 days, including when tests fail. They use read-only repository permissions and no site credentials or deployment steps. Full-page accessibility scans remain available through npm run test:a11y; the known target-size issue is not suppressed or included in this initial smoke/regression gate.
 
 Run the automatic selection locally with `npm run test:ci`. These checks validate the public production site; they do not deploy or preview the code in a pull request, and a site/network outage can fail a run. Workflow structure follows [Playwright CI guidance](https://playwright.dev/docs/ci-intro) and [GitHub workflow syntax](https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-syntax).
+
+## Core smoke coverage
+
+`npm run test:smoke` exercises the main public journeys on both viewports. The checks use the current page content for the selected journal article, preserve review ordering when loading more, verify external review destinations without opening third-party sites, and assert actual HTTP 404 responses rather than accepting a missing-page message served with HTTP 200. Map preview checks confirm the selected image loads and that its full-size link points to the expected artwork.
+
+Files: [page/navigation smoke](specs/smoke.spec.js), [Writing flows](specs/writing.spec.js), [Artwork flows](specs/artwork-flows.spec.js). Existing [Tonberry regressions](specs/tonberry.spec.js) cover that specific artwork across navigation and deck selection. All core checks carry `@smoke`, so the existing push/PR workflow includes them automatically. Performance checks remain separate.
+
+Latest core smoke validation: **47 passed, 5 intentional API skips** in the complete automatic selection on desktop/mobile. See [coverage and validation details](results/2026-12-05-core-smoke.md).
