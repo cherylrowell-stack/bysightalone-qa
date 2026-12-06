@@ -69,3 +69,7 @@ Run the automatic selection locally with `npm run test:ci`. These checks validat
 Files: [page/navigation smoke](specs/smoke.spec.js), [Writing flows](specs/writing.spec.js), [Artwork flows](specs/artwork-flows.spec.js). Existing [Tonberry regressions](specs/tonberry.spec.js) cover that specific artwork across navigation and deck selection. All core checks carry `@smoke`, so the existing push/PR workflow includes them automatically. Performance checks remain separate.
 
 Latest core smoke validation: **47 passed, 5 intentional API skips** in the complete automatic selection on desktop/mobile. See [coverage and validation details](results/2026-12-05-core-smoke.md).
+
+## Firefox and WebKit
+
+Desktop Firefox and WebKit now run the core smoke and artwork regressions in the automatic workflow, alongside the existing Chrome projects. Use `npm run test:firefox` or `npm run test:webkit` locally after `npx playwright install --with-deps firefox webkit`. API contracts remain covered by desktop Chrome; performance measurements remain Chrome-only because the throttling uses CDP. WebKit engine coverage is not a test of installed Safari or physical iOS devices.

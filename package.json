@@ -14,7 +14,9 @@
     "test:performance": "npm test -- --grep @performance",
     "test:tonberry": "npm test -- --grep @tonberry",
     "test:smoke": "npm test -- --grep @smoke",
-    "test:ci": "npm test -- --grep \"@smoke|@api|@artwork|@tonberry\" --workers=1"
+    "test:ci": "npm test -- --grep \"@smoke|@api|@artwork|@tonberry\" --workers=1",
+    "test:firefox": "npm test -- --project=desktop-firefox",
+    "test:webkit": "npm test -- --project=desktop-webkit"
   },
   "devDependencies": {
     "@axe-core/playwright": "^4.14.1",
