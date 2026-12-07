@@ -75,3 +75,7 @@ Latest core smoke validation: **47 passed, 5 intentional API skips** in the comp
 Desktop Firefox and WebKit now run the core smoke and artwork regressions in the automatic workflow, alongside the existing Chrome projects. Use `npm run test:firefox` or `npm run test:webkit` locally after `npx playwright install --with-deps firefox webkit`. API contracts remain covered by desktop Chrome; performance measurements remain Chrome-only because the throttling uses CDP. WebKit engine coverage is not a test of installed Safari or physical iOS devices.
 
 Firefox compatibility: Playwright is pinned to 1.63.0 while investigating the upstream Firefox ARIA crash in 1.65.x. See [runtime investigation](case-studies/firefox-runtime.md). Do not update the package and browser binaries independently.
+
+## User journeys
+
+See [the journey and coverage map](docs/user-journeys.md) for reading, review discovery, artwork exploration, keyboard navigation and recovery paths. New journey checks cover keyboard entry, pause-menu focus/navigation and archive pagination boundaries. Broader network-resilience and non-functional checks have been brought across from the site suite; run them with the full suite. The map explicitly identifies manual and outstanding coverage.
