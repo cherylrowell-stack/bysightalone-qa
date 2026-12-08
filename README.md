@@ -1,6 +1,6 @@
 # bysightalone QA portfolio
 
-Selected automated tests and case studies covering accessibility, missing-content regression and performance investigation for [bysightalone.blog](https://bysightalone.blog/), an art and writing website built with WordPress.
+Selected automated tests and case studies covering accessibility, missing-content regression, interactive release verification and performance investigation for [bysightalone.blog](https://bysightalone.blog/), an art and writing website built with WordPress.
 
 ## Coverage
 
@@ -12,6 +12,7 @@ Selected automated tests and case studies covering accessibility, missing-conten
 | Public REST API | Discovery, published posts and detail retrieval, pagination, public page slugs, structured errors |
 | Accessibility | Axe scans of Home, Writing, Artwork and About using supported WCAG A/AA rules; review-search keyboard flow |
 | Artwork regression | Captions match accessible names; deck labels stay correct when changing selection; Tonberry search, image loading, filters and navigation |
+| Home side quest | Larger artwork/control sizing, image proportions, mouse/touch movement, reveal/reset, hover/focus/close, return navigation and image-load races |
 | Performance | Simulated 4G/5G artwork readiness; page-load budgets, TTFB and slow-resource evidence |
 
 Desktop checks use Chrome at 1440 × 900. Mobile checks use a 393 × 851 touch-enabled Chrome viewport with Chrome's native desktop user agent. Real-device and screen-reader testing complement these automated checks. API checks run once under the desktop project.
@@ -27,6 +28,7 @@ npm run test:api
 npm run test:a11y
 npm run test:artwork
 npm run test:tonberry
+npm run test:sidequest
 npm run test:performance
 ```
 
@@ -38,15 +40,18 @@ On Windows systems with a managed certificate chain, Node may need the system tr
 
 ## Case studies
 
+- [Responsive side quest release](case-studies/side-quest-release.md): enlarging the actual puzzle, validating portrait/landscape fixtures, checking asynchronous image races and verifying the installed WordPress addon.
 - [Artwork accessibility](case-studies/artwork-accessibility.md): finding a visible-label mismatch, preserving accessible names through selection changes and verifying the deployed fix.
 - [Tonberry regression](case-studies/tonberry-regression.md): distinguishing missing inventory from broken search, restoring shared map/deck data and testing touch interaction and navigation.
 - [Artwork performance](case-studies/artwork-performance.md): investigating trace evidence, verifying a 35.7% image-size reduction and comparing repeat measurements without overstating causation.
 
 ## Recorded results
 
+**Latest component validation — 8 December 2026:** 10/10 side quest checks passed across desktop/mobile emulation, followed by 2/2 focused checks after strengthening the delayed-image assertion. See [the dated record](results/2026-12-08-side-quest.md), including runtime, corrected portrait/landscape fixtures and the two-run validation sequence. These are focused component results; the broader historical selections remain recorded below.
+
 On 5 December 2026, the Mac production performance retest recorded 6/6 passing executions: two desktop tests repeated three times with one worker. These historical results were reviewed from the updated source repository on main. See the performance case study for raw values, cache conditions and limitations.
 
-**Latest portfolio validation: 16/16 passed** across desktop and mobile on 5 December 2026. [The validation record](results/2026-12-05.md) includes the Windows live results and machine-readable evidence. API and full-page accessibility scans were outside that focused run.
+**Previous portfolio validation: 16/16 passed** across desktop and mobile on 5 December 2026. [The validation record](results/2026-12-05.md) includes the Windows live results and machine-readable evidence. API and full-page accessibility scans were outside that focused run.
 
 Earlier evidence: all five API checks and both keyboard review-search checks passed on 4 December. Full-page accessibility scans reported undersized colour-theme targets; that finding remains recorded as open. Artwork accessible-name mismatches were fixed and subsequent focused regressions passed. Tonberry was restored and verified after deployment. These dated observations do not assert that the entire site is currently defect-free.
 
@@ -54,7 +59,7 @@ Automated axe checks cover supported rules and attach incomplete results requiri
 
 ## GitHub Actions
 
-[Smoke and regression](https://github.com/cherylrowell-stack/bysightalone-qa/actions/workflows/qa.yml) runs on pushes to main, pull requests targeting main, and manual dispatch. It installs locked dependencies and Google Chrome on Ubuntu with Node 24, then runs page smoke checks, the public API contracts, artwork-link checks and Tonberry regressions across desktop/mobile projects. API checks execute once on desktop. One worker limits traffic to the live site. CI allows one retry and forbids accidentally committed test.only calls; inspect retries rather than treating a flaky pass as conclusive.
+[Smoke and regression](https://github.com/cherylrowell-stack/bysightalone-qa/actions/workflows/qa.yml) runs on pushes to main, pull requests targeting main, and manual dispatch. It installs locked dependencies and Google Chrome on Ubuntu with Node 24, then runs page smoke checks, the public API contracts, artwork-link checks, Tonberry regressions across desktop/mobile projects, and side quest checks on Chromium desktop/mobile. Side quest cases explicitly skip Firefox/WebKit until validated on those engines. API checks execute once on desktop. One worker limits traffic to the live site. CI allows one retry and forbids accidentally committed test.only calls; inspect retries rather than treating a flaky pass as conclusive.
 
 [Performance (manual)](https://github.com/cherylrowell-stack/bysightalone-qa/actions/workflows/performance.yml) is separate. In Actions, select that workflow and choose Run workflow. It repeats performance tests three times on each project with one worker and no retries. Live-site network variability means these results do not gate normal pushes/PRs.
 
@@ -75,6 +80,14 @@ Latest core smoke validation: **47 passed, 5 intentional API skips** in the comp
 Desktop Firefox and WebKit now run the core smoke and artwork regressions in the automatic workflow, alongside the existing Chrome projects. Use `npm run test:firefox` or `npm run test:webkit` locally after `npx playwright install --with-deps firefox webkit`. API contracts remain covered by desktop Chrome; performance measurements remain Chrome-only because the throttling uses CDP. WebKit engine coverage is not a test of installed Safari or physical iOS devices.
 
 Firefox compatibility: Playwright is pinned to 1.63.0 while investigating the upstream Firefox ARIA crash in 1.65.x. See [runtime investigation](case-studies/firefox-runtime.md). Do not update the package and browser binaries independently.
+
+## Side quest regression
+
+`npm run test:sidequest` runs five focused cases on desktop Chrome and mobile touch emulation (ten executions). It reads the installed addon on the public site without injecting replacement application code. Controlled artwork choices and a delayed image fixture change only browser state. The `@sidequest` cases are also selected by `npm run test:ci`; their current engine scope is Chromium.
+
+Open its focused HTML report with `npx playwright show-report playwright-report/side-quest`.
+
+Set `BASE_URL` to use a compatible staging site. If an installed Chrome browser is unavailable, `BROWSER_EXECUTABLE_PATH` can select another Chromium binary for the focused configuration. Restricted execution environments can use `SIDE_QUEST_RELAY=1` with their existing outbound proxy; transport responses remain unchanged and TLS verification stays enabled.
 
 ## User journeys
 

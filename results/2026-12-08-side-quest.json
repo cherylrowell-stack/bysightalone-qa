@@ -1,0 +1,155 @@
+{
+  "date": "2026-12-08",
+  "target": "https://bysightalone.blog/",
+  "addon_version": "0.1.1",
+  "scope": "Focused homepage side quest release checks against the installed addon",
+  "environment": {
+    "node": "v24.22.3",
+    "playwright": "1.63.0",
+    "platform": "linux",
+    "spec_sha256": "93644888931cd74837988285c33b63fea8e377de3c1834f31ddff9215d8b6d61",
+    "browser": "Chromium 158.0.8127.0",
+    "browser_executable_override": true,
+    "transport": "Verified outbound proxy relay; application assets are unchanged",
+    "tls_verification": true
+  },
+  "projects": [
+    {
+      "name": "desktop-chrome",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      }
+    },
+    {
+      "name": "mobile-chrome",
+      "viewport": {
+        "width": 393,
+        "height": 851
+      },
+      "device_scale_factor": 2.75,
+      "touch_emulation": true
+    }
+  ],
+  "fixtures": [
+    {
+      "title": "Dragon Study",
+      "path": "/wp-content/themes/bysightalone-moonlit/assets/images/art-9.webp",
+      "width": 843,
+      "height": 1210,
+      "orientation": "portrait"
+    },
+    {
+      "title": "Geometric Crest",
+      "path": "/wp-content/themes/bysightalone-moonlit/assets/images/art-8.webp",
+      "width": 849,
+      "height": 600,
+      "orientation": "landscape"
+    }
+  ],
+  "validation_note": "The full ten-execution run was followed by a two-execution run after strengthening the late-image completion wait. Other cases were unchanged; there was no final full-suite rerun after that test-only edit.",
+  "runs": [
+    {
+      "name": "full_component_suite",
+      "passed": 10,
+      "failed": 0,
+      "skipped": 0,
+      "retries": 0,
+      "reported_duration": "2.1m",
+      "tests": [
+        {
+          "project": "desktop-chrome",
+          "case": "@sidequest larger artwork and controls, light blue frame and close button fit the viewport",
+          "status": "passed",
+          "duration_ms": 53700
+        },
+        {
+          "project": "mobile-chrome",
+          "case": "@sidequest larger artwork and controls, light blue frame and close button fit the viewport",
+          "status": "passed",
+          "duration_ms": 55200
+        },
+        {
+          "project": "desktop-chrome",
+          "case": "@sidequest portrait and landscape originals keep their proportions through solve and shuffle",
+          "status": "passed",
+          "duration_ms": 21100
+        },
+        {
+          "project": "mobile-chrome",
+          "case": "@sidequest portrait and landscape originals keep their proportions through solve and shuffle",
+          "status": "passed",
+          "duration_ms": 19600
+        },
+        {
+          "project": "mobile-chrome",
+          "case": "@sidequest tile moves, help disclosure and close keyboard controls still work",
+          "status": "passed",
+          "duration_ms": 10100
+        },
+        {
+          "project": "desktop-chrome",
+          "case": "@sidequest tile moves, help disclosure and close keyboard controls still work",
+          "status": "passed",
+          "duration_ms": 18400
+        },
+        {
+          "project": "mobile-chrome",
+          "case": "@sidequest returning home mounts one working puzzle and a short viewport stays scrollable",
+          "status": "passed",
+          "duration_ms": 16500
+        },
+        {
+          "project": "desktop-chrome",
+          "case": "@sidequest returning home mounts one working puzzle and a short viewport stays scrollable",
+          "status": "passed",
+          "duration_ms": 25600
+        },
+        {
+          "project": "mobile-chrome",
+          "case": "@sidequest a late image load cannot apply the previous artwork proportions",
+          "status": "passed",
+          "duration_ms": 17400
+        },
+        {
+          "project": "desktop-chrome",
+          "case": "@sidequest a late image load cannot apply the previous artwork proportions",
+          "status": "passed",
+          "duration_ms": 7500
+        }
+      ]
+    },
+    {
+      "name": "strengthened_late_image_followup",
+      "passed": 2,
+      "failed": 0,
+      "skipped": 0,
+      "retries": 0,
+      "reported_duration": "36.2s",
+      "tests": [
+        {
+          "project": "desktop-chrome",
+          "case": "@sidequest a late image load cannot apply the previous artwork proportions",
+          "status": "passed",
+          "duration_ms": 35000
+        },
+        {
+          "project": "mobile-chrome",
+          "case": "@sidequest a late image load cannot apply the previous artwork proportions",
+          "status": "passed",
+          "duration_ms": 35300
+        }
+      ]
+    }
+  ],
+  "untested": [
+    "Physical devices",
+    "Safari",
+    "Firefox/WebKit for this component",
+    "Screen readers",
+    "Full keyboard tile-movement coverage",
+    "Full-site suite in this run"
+  ],
+  "production_write_requests": false,
+  "application_code_replacement": false
+}
