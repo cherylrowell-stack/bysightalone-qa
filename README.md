@@ -8,6 +8,7 @@ Selected automated tests and case studies covering accessibility, missing-conten
 | --- | --- |
 | Core smoke | Home, Writing, Artwork and About responses/headings/viewport; homepage path destinations and return navigation; article links; real 404 responses and recovery |
 | Writing flows | Review search/platform combinations, empty-state reset, load-more ordering/count, original-link metadata and navigation initialisation |
+| Writing release | More Poetry/card/arrow alignment, CTA consistency, shared A/B/X/Y controls and tags, artwork-only highlight, review frame/spacing, backgrounds and palette changes |
 | Artwork flows | Search/empty/reset, category toggles, real preview image and destination, mouse/touch close |
 | Public REST API | Discovery, published posts and detail retrieval, pagination, public page slugs, structured errors |
 | Accessibility | Axe scans of Home, Writing, Artwork and About using supported WCAG A/AA rules; review-search keyboard flow |
@@ -29,6 +30,7 @@ npm run test:a11y
 npm run test:artwork
 npm run test:tonberry
 npm run test:sidequest
+npm run test:writingpolish
 npm run test:performance
 ```
 
@@ -40,6 +42,7 @@ On Windows systems with a managed certificate chain, Node may need the system tr
 
 ## Case studies
 
+- [Writing-page release verification](case-studies/writing-polish-release.md): testing responsive carousel/CTA geometry, shared controls and tags, review presentation, palette changes and the installed WordPress update.
 - [Responsive side quest release](case-studies/side-quest-release.md): enlarging the actual puzzle, validating portrait/landscape fixtures, checking asynchronous image races and verifying the installed WordPress addon.
 - [Artwork accessibility](case-studies/artwork-accessibility.md): finding a visible-label mismatch, preserving accessible names through selection changes and verifying the deployed fix.
 - [Tonberry regression](case-studies/tonberry-regression.md): distinguishing missing inventory from broken search, restoring shared map/deck data and testing touch interaction and navigation.
@@ -47,7 +50,9 @@ On Windows systems with a managed certificate chain, Node may need the system tr
 
 ## Recorded results
 
-**Latest component validation — 8 December 2026:** 10/10 side quest checks passed across desktop/mobile emulation, followed by 2/2 focused checks after strengthening the delayed-image assertion. See [the dated record](results/2026-12-08-side-quest.md), including runtime, corrected portrait/landscape fixtures and the two-run validation sequence. These are focused component results; the broader historical selections remain recorded below.
+**Latest component validation — 14 December 2026:** 6/6 Writing release checks passed in 90.4 seconds across desktop/mobile emulation. See [the dated record](results/2026-12-14-writing-polish.md) and [machine-readable evidence](results/2026-12-14-writing-polish.json). This is a fresh run of the public portfolio tests against the installed update. It is separate from the earlier six passing production-verification checks and from the broader GitHub Actions selection.
+
+**Previous component validation — 8 December 2026:** 10/10 side quest checks passed across desktop/mobile emulation, followed by 2/2 focused checks after strengthening the delayed-image assertion. See [the dated record](results/2026-12-08-side-quest.md), including runtime, corrected portrait/landscape fixtures and the two-run validation sequence. These are focused component results; the broader historical selections remain recorded below.
 
 On 5 December 2026, the Mac production performance retest recorded 6/6 passing executions: two desktop tests repeated three times with one worker. These historical results were reviewed from the updated source repository on main. See the performance case study for raw values, cache conditions and limitations.
 
@@ -59,7 +64,7 @@ Automated axe checks cover supported rules and attach incomplete results requiri
 
 ## GitHub Actions
 
-[Smoke and regression](https://github.com/cherylrowell-stack/bysightalone-qa/actions/workflows/qa.yml) runs on pushes to main, pull requests targeting main, and manual dispatch. It installs locked dependencies and Google Chrome on Ubuntu with Node 24, then runs page smoke checks, the public API contracts, artwork-link checks, Tonberry regressions across desktop/mobile projects, and side quest checks on Chromium desktop/mobile. Side quest cases explicitly skip Firefox/WebKit until validated on those engines. API checks execute once on desktop. One worker limits traffic to the live site. CI allows one retry and forbids accidentally committed test.only calls; inspect retries rather than treating a flaky pass as conclusive.
+[Smoke and regression](https://github.com/cherylrowell-stack/bysightalone-qa/actions/workflows/qa.yml) runs on pushes to main, pull requests targeting main, and manual dispatch. It installs locked dependencies and Google Chrome on Ubuntu with Node 24, then runs page smoke checks, the public API contracts, artwork-link checks, Tonberry regressions across desktop/mobile projects, and side quest/Writing release checks on Chromium desktop/mobile. These two component groups explicitly skip Firefox/WebKit until validated on those engines. API checks execute once on desktop. One worker limits traffic to the live site. CI allows one retry and forbids accidentally committed test.only calls; inspect retries rather than treating a flaky pass as conclusive.
 
 [Performance (manual)](https://github.com/cherylrowell-stack/bysightalone-qa/actions/workflows/performance.yml) is separate. In Actions, select that workflow and choose Run workflow. It repeats performance tests three times on each project with one worker and no retries. Live-site network variability means these results do not gate normal pushes/PRs.
 
@@ -88,6 +93,14 @@ Firefox compatibility: Playwright is pinned to 1.63.0 while investigating the up
 Open its focused HTML report with `npx playwright show-report playwright-report/side-quest`.
 
 Set `BASE_URL` to use a compatible staging site. If an installed Chrome browser is unavailable, `BROWSER_EXECUTABLE_PATH` can select another Chromium binary for the focused configuration. Restricted execution environments can use `SIDE_QUEST_RELAY=1` with their existing outbound proxy; transport responses remain unchanged and TLS verification stays enabled.
+
+## Writing release regression
+
+`npm run test:writingpolish` runs three cases on desktop Chrome and mobile touch emulation (six executions). It checks the installed Writing update on the live site: carousel/card/button alignment, image-only archive highlighting, review hero/frame/spacing and search controls, shared A/B/X/Y letters, tags, palette transitions and reduced-motion image styling.
+
+The `@writingpolish` tag is selected by `npm run test:ci`; its current engine scope is Chromium. Open the focused HTML report with `npx playwright show-report playwright-report/writing-polish`.
+
+The focused configuration accepts `BASE_URL` for a compatible staging site and `BROWSER_EXECUTABLE_PATH` for another installed Chromium binary. Restricted environments may set `WRITING_POLISH_RELAY=1` to relay unchanged resources through their existing trusted outbound proxy. TLS verification stays enabled, and the tests do not inject replacement application code or deploy to WordPress.
 
 ## User journeys
 

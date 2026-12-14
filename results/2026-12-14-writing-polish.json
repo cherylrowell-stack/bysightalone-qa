@@ -1,0 +1,108 @@
+{
+  "date": "2026-12-14",
+  "site": "https://bysightalone.blog",
+  "component": "Writing Polish 0.1.0",
+  "verification_method": "public portfolio tests against the installed production addon; no replacement application code injected",
+  "runtime": {
+    "playwright": "1.63.0",
+    "browser": "Chromium 158.0.8127.0",
+    "host": "Linux",
+    "desktop": {
+      "width": 1440,
+      "height": 900
+    },
+    "mobile": {
+      "width": 393,
+      "height": 851,
+      "touch": true,
+      "device_scale_factor": 2.75,
+      "user_agent": "browser-native desktop UA"
+    },
+    "transport": "unchanged resources relayed through the executor trusted outbound proxy; TLS verification enabled"
+  },
+  "portfolio_run": {
+    "started_at": "2026-12-14T22:37:48.612Z",
+    "passed": 6,
+    "failed": 0,
+    "skipped": 0,
+    "retries": 0,
+    "duration_seconds": 90.4,
+    "cases": [
+      {
+        "title": "@writingpolish More Poetry heading and arrows align with rounded cards; next/previous still work",
+        "project": "desktop-chrome",
+        "status": "passed",
+        "duration_ms": 16342,
+        "retry": 0
+      },
+      {
+        "title": "@writingpolish Writing archive highlights only artwork; hero frame and review spacing survive filtering/loading",
+        "project": "desktop-chrome",
+        "status": "passed",
+        "duration_ms": 4957,
+        "retry": 0
+      },
+      {
+        "title": "@writingpolish Shared A/B/X/Y icons, tags and palettes work across the site and an article",
+        "project": "desktop-chrome",
+        "status": "passed",
+        "duration_ms": 58726,
+        "retry": 0
+      },
+      {
+        "title": "@writingpolish More Poetry heading and arrows align with rounded cards; next/previous still work",
+        "project": "mobile-chrome",
+        "status": "passed",
+        "duration_ms": 16352,
+        "retry": 0
+      },
+      {
+        "title": "@writingpolish Writing archive highlights only artwork; hero frame and review spacing survive filtering/loading",
+        "project": "mobile-chrome",
+        "status": "passed",
+        "duration_ms": 5267,
+        "retry": 0
+      },
+      {
+        "title": "@writingpolish Shared A/B/X/Y icons, tags and palettes work across the site and an article",
+        "project": "mobile-chrome",
+        "status": "passed",
+        "duration_ms": 67499,
+        "retry": 0
+      }
+    ]
+  },
+  "spec_sha256": "2f7a1293eed524aed779e2f0eb8f0d3c8429fc5e201eb93f62f0abefdfe593b5",
+  "config_sha256": "ff5920b499967da49407fc931d82030325a3cfc0a0098a71705eb49c53473834",
+  "engine_scope_guard": {
+    "intentional_skips": 6,
+    "projects": [
+      "desktop-firefox",
+      "desktop-webkit"
+    ],
+    "does_not_establish_engine_coverage": true
+  },
+  "ci_discovery": {
+    "selected_tests": 134,
+    "files": 9,
+    "executed": false
+  },
+  "earlier_production_verification": {
+    "date": "2026-12-14",
+    "addon_version": "0.1.0",
+    "passed": 6,
+    "failed": 0,
+    "duration_seconds": 107.1,
+    "independent_run": true,
+    "public_asset_sha256": {
+      "writing-polish.css": "34d589440d35ee6aa6175d3432cd9bcd8c6da38c53dda4851519a984ff1611a9",
+      "writing-polish.js": "e9ae23597a2cd3086f2214a4625e95f9eeae73f7d9f1b503bf5f16bea21f82b2"
+    }
+  },
+  "limitations": [
+    "Focused Chromium desktop/mobile emulation coverage; broader portfolio suite not rerun locally.",
+    "Firefox/WebKit intentionally skip this component; physical devices and Safari remain unverified.",
+    "No full accessibility certification, full motion audit, screenshot baseline comparison or palette persistence coverage.",
+    "GitHub Actions outcome is separate from the local result."
+  ]
+}

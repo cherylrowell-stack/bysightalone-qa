@@ -15,9 +15,10 @@
     "test:tonberry": "npm test -- --grep @tonberry",
     "test:sidequest": "playwright test --config=playwright.side-quest.config.js",
     "test:smoke": "npm test -- --grep @smoke",
-    "test:ci": "npm test -- --grep \"@smoke|@api|@artwork|@tonberry|@sidequest\" --workers=1",
+    "test:ci": "npm test -- --grep \"@smoke|@api|@artwork|@tonberry|@sidequest|@writingpolish\" --workers=1",
     "test:firefox": "npm test -- --project=desktop-firefox",
-    "test:webkit": "npm test -- --project=desktop-webkit"
+    "test:webkit": "npm test -- --project=desktop-webkit",
+    "test:writingpolish": "playwright test --config=playwright.writing-polish.config.js"
   },
   "devDependencies": {
     "@axe-core/playwright": "^4.14.1",

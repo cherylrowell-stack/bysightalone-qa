@@ -4,7 +4,8 @@
 | --- | --- | --- | --- |
 | Discover the site | Home → choose Writing/Artwork/About → heading matches → brand returns home | smoke.spec.js | Visual clarity on physical devices |
 | Read a journal entry | Home → select article → matching URL and title | smoke.spec.js | Reading comfort, text zoom |
-| Find a review | Writing → type title → choose platform → matching reviews → clear an empty result | writing.spec.js, accessibility.spec.js | Screen-reader announcement quality |
+| Browse poetry and shared controls | Writing → More Poetry → next/previous cards → consistent CTAs; shared letters/tags fit; switch palettes | writing-polish.spec.js, Chromium desktop/mobile emulation | Physical phones, Safari/Firefox, glyph appearance, text zoom and screen readers |
+| Find a review | Writing → type title → choose platform → matching reviews → clear an empty result | writing.spec.js, writing-polish.spec.js, accessibility.spec.js | Screen-reader announcement quality |
 | Browse the whole archive | Writing → load more → preserve order → reach total without duplicates → button disappears | writing.spec.js, journeys.spec.js | Long-page usability on physical phones |
 | Discover artwork | Home → Artwork → search → empty result → reset → toggle category → open preview → close | artwork-flows.spec.js, tonberry.spec.js | Touch usability on iOS/Android |
 | Inspect the collection | Select deck thumbnail → image and accessible name change → full-size destination matches | artwork-links.spec.js, tonberry.spec.js | External image viewer behaviour |
@@ -21,3 +22,5 @@ Smoke checks run on each push/PR. Broader resilience and non-functional cases ru
 ## Next coverage and manual matrix
 
 Palette persistence, mixed-case/whitespace search combinations, preview Escape/focus return, controlled visual snapshots, text zoom, screen-reader checks, physical devices and Safari should receive dedicated follow-up cases. These are tracked gaps, not completed checks. Do not approve screenshot baselines without reviewing the actual appearance. External-link availability should be sampled separately from the push/PR gate to avoid failures caused by third-party outages.
+
+The Writing release checks also measure review-frame stacking, paragraph/CTA gaps, vertically centred left-aligned content, load-more clearance, consistent backgrounds and the archive image highlight. They do not compare approved screenshot baselines or establish full accessibility compliance.
