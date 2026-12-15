@@ -18,7 +18,8 @@
     "test:ci": "npm test -- --grep \"@smoke|@api|@artwork|@tonberry|@sidequest|@writingpolish\" --workers=1",
     "test:firefox": "npm test -- --project=desktop-firefox",
     "test:webkit": "npm test -- --project=desktop-webkit",
-    "test:writingpolish": "playwright test --config=playwright.writing-polish.config.js"
+    "test:writingpolish": "playwright test --config=playwright.writing-polish.config.js",
+    "test:moonlit": "playwright test --config=playwright.moonlit.config.js"
   },
   "devDependencies": {
     "@axe-core/playwright": "^4.14.1",

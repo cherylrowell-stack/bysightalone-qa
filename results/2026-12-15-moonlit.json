@@ -1,0 +1,341 @@
+{
+  "date": "2026-12-15",
+  "site": "https://bysightalone.blog",
+  "addon_version": "0.1.0",
+  "source_merge_commit": "38690e5abe49f6be4d10976f892e28c5a67b5a86",
+  "candidate_head": "073429db9198fdfe86122d66d4fe4f2581c87eb3",
+  "source_pr": "https://github.com/cherylrowell-stack/bysightalone/pull/5",
+  "candidate_zip_sha256": "0984074f75a2c22dbbe9341851cf28fd713d33b33c52a59fca184a484fcb0f82",
+  "stage": "installed production verification",
+  "passed": 27,
+  "failed": 0,
+  "skipped": 0,
+  "flaky": 0,
+  "duration_seconds": 399.3,
+  "start_time": "2026-12-15T20:32:04.321Z",
+  "runtime": {
+    "os": "Linux",
+    "playwright": "1.63.0",
+    "browsers_by_project": {
+      "desktop-firefox": "155.0",
+      "desktop-chrome": "158.0.8127.0",
+      "mobile-chrome": "158.0.8127.0"
+    },
+    "chromium_binary_override": true,
+    "mobile": "393x851 Chromium touch emulation, native desktop UA; extra 320px layouts",
+    "firefox": "Desktop Firefox; extra narrow layouts do not establish mobile Firefox coverage"
+  },
+  "spec_sha256": "b62243ea414e7bd6eb9c665ee90971b0a0e35845867a729f05e337c93e51dd8d",
+  "spec": "specs/moonlit-release.spec.js",
+  "command": "MOONLIT_RELAY=1 BROWSER_EXECUTABLE_PATH=/tmp/chromium npm run test:moonlit -- --workers=2",
+  "transport": "Existing trusted proxy relays unchanged response bodies; TLS verification enabled. No application-code replacement.",
+  "published_articles": [
+    {
+      "id": 675,
+      "url": "https://bysightalone.blog/2026/12/15/tibia-the-first-online-game-i-fell-in-love-with/"
+    },
+    {
+      "id": 609,
+      "url": "https://bysightalone.blog/2026/12/03/looking-back-on-2026/"
+    },
+    {
+      "id": 360,
+      "url": "https://bysightalone.blog/2026/09/27/pain-of-the-sun/"
+    },
+    {
+      "id": 354,
+      "url": "https://bysightalone.blog/2026/09/27/a-head-of-time/"
+    },
+    {
+      "id": 348,
+      "url": "https://bysightalone.blog/2026/09/27/the-gates/"
+    },
+    {
+      "id": 342,
+      "url": "https://bysightalone.blog/2026/09/27/what-called/"
+    },
+    {
+      "id": 338,
+      "url": "https://bysightalone.blog/2026/09/27/its-a-strong-word/"
+    },
+    {
+      "id": 331,
+      "url": "https://bysightalone.blog/2026/09/27/i-think/"
+    },
+    {
+      "id": 285,
+      "url": "https://bysightalone.blog/2026/01/15/alien-fan-art/"
+    }
+  ],
+  "checks": [
+    {
+      "name": "@moonlit Latest article title, publication date and link survive article navigation and return",
+      "project": "desktop-firefox",
+      "status": "expected",
+      "attempts": 1,
+      "duration_seconds": 20.61
+    },
+    {
+      "name": "@moonlit Hero footer centres scroll text and keeps article, copy and side quest separate",
+      "project": "desktop-firefox",
+      "status": "expected",
+      "attempts": 1,
+      "duration_seconds": 6.78
+    },
+    {
+      "name": "@moonlit Sparkle is decorative, focus remains clear and all palettes respect reduced motion",
+      "project": "desktop-firefox",
+      "status": "expected",
+      "attempts": 1,
+      "duration_seconds": 7.92
+    },
+    {
+      "name": "@moonlit Explore more writing or poetry is centred on every published article",
+      "project": "desktop-firefox",
+      "status": "expected",
+      "attempts": 1,
+      "duration_seconds": 58.09
+    },
+    {
+      "name": "@moonlit Apps and Tools banner matches sibling hero height at desktop and phone widths",
+      "project": "desktop-firefox",
+      "status": "expected",
+      "attempts": 1,
+      "duration_seconds": 27.42
+    },
+    {
+      "name": "@moonlit Shared CTA labels and icons stay centred with no clipped text",
+      "project": "desktop-firefox",
+      "status": "expected",
+      "attempts": 1,
+      "duration_seconds": 15.55
+    },
+    {
+      "name": "@moonlit A and B letter outlines are centred in real and CSS-created controller circles",
+      "project": "desktop-firefox",
+      "status": "expected",
+      "attempts": 1,
+      "duration_seconds": 7.9
+    },
+    {
+      "name": "@moonlit Studio copy, filter labels and navigation align, and Lightning returns to Generated Art",
+      "project": "desktop-firefox",
+      "status": "expected",
+      "attempts": 1,
+      "duration_seconds": 11.58
+    },
+    {
+      "name": "@moonlit Narrow atlas keeps its proportions and previews remain usable in every palette",
+      "project": "desktop-firefox",
+      "status": "expected",
+      "attempts": 1,
+      "duration_seconds": 35.6
+    },
+    {
+      "name": "@moonlit Latest article title, publication date and link survive article navigation and return",
+      "project": "desktop-chrome",
+      "status": "expected",
+      "attempts": 1,
+      "duration_seconds": 28.53
+    },
+    {
+      "name": "@moonlit Hero footer centres scroll text and keeps article, copy and side quest separate",
+      "project": "desktop-chrome",
+      "status": "expected",
+      "attempts": 1,
+      "duration_seconds": 7.4
+    },
+    {
+      "name": "@moonlit Sparkle is decorative, focus remains clear and all palettes respect reduced motion",
+      "project": "desktop-chrome",
+      "status": "expected",
+      "attempts": 1,
+      "duration_seconds": 7.2
+    },
+    {
+      "name": "@moonlit Explore more writing or poetry is centred on every published article",
+      "project": "desktop-chrome",
+      "status": "expected",
+      "attempts": 1,
+      "duration_seconds": 59.42
+    },
+    {
+      "name": "@moonlit Apps and Tools banner matches sibling hero height at desktop and phone widths",
+      "project": "desktop-chrome",
+      "status": "expected",
+      "attempts": 1,
+      "duration_seconds": 29.69
+    },
+    {
+      "name": "@moonlit Shared CTA labels and icons stay centred with no clipped text",
+      "project": "desktop-chrome",
+      "status": "expected",
+      "attempts": 1,
+      "duration_seconds": 22.89
+    },
+    {
+      "name": "@moonlit A and B letter outlines are centred in real and CSS-created controller circles",
+      "project": "desktop-chrome",
+      "status": "expected",
+      "attempts": 1,
+      "duration_seconds": 3.86
+    },
+    {
+      "name": "@moonlit Studio copy, filter labels and navigation align, and Lightning returns to Generated Art",
+      "project": "desktop-chrome",
+      "status": "expected",
+      "attempts": 1,
+      "duration_seconds": 17.07
+    },
+    {
+      "name": "@moonlit Narrow atlas keeps its proportions and previews remain usable in every palette",
+      "project": "desktop-chrome",
+      "status": "expected",
+      "attempts": 1,
+      "duration_seconds": 39.27
+    },
+    {
+      "name": "@moonlit Latest article title, publication date and link survive article navigation and return",
+      "project": "mobile-chrome",
+      "status": "expected",
+      "attempts": 1,
+      "duration_seconds": 21.34
+    },
+    {
+      "name": "@moonlit Hero footer centres scroll text and keeps article, copy and side quest separate",
+      "project": "mobile-chrome",
+      "status": "expected",
+      "attempts": 1,
+      "duration_seconds": 3.93
+    },
+    {
+      "name": "@moonlit Sparkle is decorative, focus remains clear and all palettes respect reduced motion",
+      "project": "mobile-chrome",
+      "status": "expected",
+      "attempts": 1,
+      "duration_seconds": 2.59
+    },
+    {
+      "name": "@moonlit Explore more writing or poetry is centred on every published article",
+      "project": "mobile-chrome",
+      "status": "expected",
+      "attempts": 1,
+      "duration_seconds": 60.49
+    },
+    {
+      "name": "@moonlit Apps and Tools banner matches sibling hero height at desktop and phone widths",
+      "project": "mobile-chrome",
+      "status": "expected",
+      "attempts": 1,
+      "duration_seconds": 20.03
+    },
+    {
+      "name": "@moonlit Shared CTA labels and icons stay centred with no clipped text",
+      "project": "mobile-chrome",
+      "status": "expected",
+      "attempts": 1,
+      "duration_seconds": 30.59
+    },
+    {
+      "name": "@moonlit A and B letter outlines are centred in real and CSS-created controller circles",
+      "project": "mobile-chrome",
+      "status": "expected",
+      "attempts": 1,
+      "duration_seconds": 4.08
+    },
+    {
+      "name": "@moonlit Studio copy, filter labels and navigation align, and Lightning returns to Generated Art",
+      "project": "mobile-chrome",
+      "status": "expected",
+      "attempts": 1,
+      "duration_seconds": 11.67
+    },
+    {
+      "name": "@moonlit Narrow atlas keeps its proportions and previews remain usable in every palette",
+      "project": "mobile-chrome",
+      "status": "expected",
+      "attempts": 1,
+      "duration_seconds": 40.07
+    }
+  ],
+  "public_assets": {
+    "latest-article.css": {
+      "status": 200,
+      "sha256": "ee1a1f6d2643584077ffeb69030f28e74218c7ed2909c81a868842c25a0390a3",
+      "matches_candidate": true
+    },
+    "layout-polish.css": {
+      "status": 200,
+      "sha256": "e1ca05a99d2f77bc00823d786b6cdb98807bc2202e627aba0f29620bcffbd167",
+      "matches_candidate": true
+    },
+    "layout-polish.js": {
+      "status": 200,
+      "sha256": "fe8ed45212e6db80451c7c37ef13a9c84f9eb12644919e6639c9c8e23f595687",
+      "matches_candidate": true
+    }
+  },
+  "limits": [
+    "Physical iOS/Android and installed Safari not run",
+    "Full-site accessibility audit and screen-reader/text-zoom review not run",
+    "WordPress query edge cases use separate source API-stub tests, not live post mutation",
+    "Two generated-art cards and 19 atlas locations are intentional current-content fixtures"
+  ],
+  "attribution": {
+    "manual": "Cheryl supplied requirements, reviewed candidate and recorded acceptance",
+    "automated": "Test authoring, execution and evidence preparation with Codex assistance"
+  },
+  "candidate_ci": [
+    {
+      "name": "Latest article draft review",
+      "run_id": 49637514008,
+      "head": "073429db9198fdfe86122d66d4fe4f2581c87eb3",
+      "conclusion": "success",
+      "url": "https://github.com/cherylrowell-stack/bysightalone/actions/runs/49637514008"
+    },
+    {
+      "name": "Writing draft review",
+      "run_id": 49637513982,
+      "head": "073429db9198fdfe86122d66d4fe4f2581c87eb3",
+      "conclusion": "success",
+      "url": "https://github.com/cherylrowell-stack/bysightalone/actions/runs/49637513982"
+    }
+  ],
+  "owner_acceptance": {
+    "url": "https://github.com/cherylrowell-stack/bysightalone/pull/5#issuecomment-7748533753",
+    "date": "2026-12-15",
+    "type": "Cheryl manual review of the candidate; source repository private",
+    "reported_browsers": [
+      "Windows Chrome 158.0.8127.109",
+      "Windows Firefox 162.0",
+      "Windows Edge 159.0.4402.55",
+      "Chrome mobile browser view; no physical-device claim"
+    ],
+    "result": "Passed within the reviewed scope, ready to merge; reported by owner, separate from automated Linux results"
+  },
+  "harness_note": "A standalone asset-reference assertion initially expected direct CSS URLs; Page Optimize serves bundled styles. Public source-asset hashes and rendered behaviour were verified instead. The 27-case suite itself passed without retries or failed cases.",
+  "legacy_controller_compatibility": {
+    "passed": 2,
+    "failed": 0,
+    "skipped": 0,
+    "flaky": 0,
+    "duration_seconds": 174.1,
+    "command": "WRITING_POLISH_RELAY=1 BROWSER_EXECUTABLE_PATH=/tmp/chromium npm run test:writingpolish -- --grep 'Shared A/B/X/Y' --workers=1",
+    "spec_sha256": "c4b7ed7c9ee51178c3f5b474c8465c2f0cbc8ffbc1f6aed0f6e565739b523fa5",
+    "checks": [
+      {
+        "name": "@writingpolish Shared A/B/X/Y icons, tags and palettes work across the site and an article",
+        "project": "desktop-chrome",
+        "status": "expected",
+        "attempts": 1
+      },
+      {
+        "name": "@writingpolish Shared A/B/X/Y icons, tags and palettes work across the site and an article",
+        "project": "mobile-chrome",
+        "status": "expected",
+        "attempts": 1
+      }
+    ],
+    "scope": "Fresh post-deployment checks of the maintained legacy controller/tag/palette case on desktop and mobile Chromium; separate from the 27 new-suite executions."
+  }
+}

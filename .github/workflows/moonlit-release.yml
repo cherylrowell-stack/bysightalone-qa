@@ -1,0 +1,49 @@
+name: Moonlit release regression
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'specs/moonlit-release.spec.js'
+      - 'playwright.moonlit.config.js'
+      - 'playwright.config.js'
+      - 'package.json'
+      - 'package-lock.json'
+      - '.github/workflows/moonlit-release.yml'
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: moonlit-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  installed-release:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '24'
+          cache: npm
+      - run: npm ci
+      - run: npx playwright install --with-deps chrome firefox
+      - name: Verify installed public release
+        run: npm run test:moonlit -- --workers=2
+      - name: Retain results and failure evidence
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@v5
+        with:
+          name: moonlit-release-report
+          path: |
+            playwright-report/moonlit/
+            test-results/moonlit/
+          retention-days: 14
+          if-no-files-found: warn
