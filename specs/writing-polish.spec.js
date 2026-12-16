@@ -165,9 +165,13 @@ test('@writingpolish Shared A/B/X/Y icons, tags and palettes work across the sit
     await page.goto('/', { waitUntil: 'domcontentloaded' });
     await expect(page.locator('[data-quest-open]')).toBeVisible();
     const metrics = await page.evaluate(() => {
-        const links = [...document.querySelectorAll('.hero-actions .text-link')].map(el => getComputedStyle(el, '::before'));
+        const links = [...document.querySelectorAll('.hero-actions .text-link')].map(el => {
+            const key = el.querySelector(':scope > .controller-key');
+            const style = getComputedStyle(key || el, key ? null : '::before');
+            return { letter: key ? key.textContent.trim() : style.content.replaceAll('"', ''), style };
+        });
         const keys = [...document.querySelectorAll('.path-action .controller-key, .quest-open .controller-key')].map(el => ({ letter: el.textContent.trim(), style: getComputedStyle(el) }));
-        return [...links.map(style => ({ letter: style.content.replaceAll('"', ''), style })), ...keys].map(({letter,style}) => ({letter, width: style.width, height: style.height, letterSpacing: style.letterSpacing, font: style.fontFamily, align: style.alignItems, justify: style.justifyContent, padding: style.padding}));
+        return [...links, ...keys].map(({letter,style}) => ({letter, width: style.width, height: style.height, letterSpacing: style.letterSpacing, font: style.fontFamily, align: style.alignItems, justify: style.justifyContent, padding: style.padding}));
     });
     for (const letter of ['A', 'B', 'X', 'Y']) expect(metrics.some(metric => metric.letter === letter)).toBe(true);
     for (const metric of metrics) {

@@ -14,6 +14,7 @@ Selected automated tests and case studies covering accessibility, missing-conten
 | Accessibility | Axe scans of Home, Writing, Artwork and About using supported WCAG A/AA rules; review-search keyboard flow |
 | Artwork regression | Captions match accessible names; deck labels stay correct when changing selection; Tonberry search, image loading, filters and navigation |
 | Home side quest | Larger artwork/control sizing, image proportions, mouse/touch movement, reveal/reset, hover/focus/close, return navigation and image-load races |
+| Latest article and mobile atlas release | Runtime public-post selection, hero spacing, article return links, CTA/Studio alignment, existing Lightning media, three map palettes and narrow-layout interaction |
 | Performance | Simulated 4G/5G artwork readiness; page-load budgets, TTFB and slow-resource evidence |
 
 Desktop checks use Chrome at 1440 × 900. Mobile checks use a 393 × 851 touch-enabled Chrome viewport with Chrome's native desktop user agent. Real-device and screen-reader testing complement these automated checks. API checks run once under the desktop project.
@@ -31,6 +32,7 @@ npm run test:artwork
 npm run test:tonberry
 npm run test:sidequest
 npm run test:writingpolish
+npm run test:moonlit
 npm run test:performance
 ```
 
@@ -42,6 +44,7 @@ On Windows systems with a managed certificate chain, Node may need the system tr
 
 ## Case studies
 
+- [Latest article, Studio and mobile atlas release](case-studies/moonlit-release.md): acceptance criteria, Cheryl's manual sign-off, candidate versus installed verification, browser coverage and release traceability.
 - [Writing-page release verification](case-studies/writing-polish-release.md): testing responsive carousel/CTA geometry, shared controls and tags, review presentation, palette changes and the installed WordPress update.
 - [Responsive side quest release](case-studies/side-quest-release.md): enlarging the actual puzzle, validating portrait/landscape fixtures, checking asynchronous image races and verifying the installed WordPress addon.
 - [Artwork accessibility](case-studies/artwork-accessibility.md): finding a visible-label mismatch, preserving accessible names through selection changes and verifying the deployed fix.
@@ -50,7 +53,13 @@ On Windows systems with a managed certificate chain, Node may need the system tr
 
 ## Recorded results
 
-**Latest component validation — 14 December 2026:** 6/6 Writing release checks passed in 90.4 seconds across desktop/mobile emulation. See [the dated record](results/2026-12-14-writing-polish.md) and [machine-readable evidence](results/2026-12-14-writing-polish.json). This is a fresh run of the public portfolio tests against the installed update. It is separate from the earlier six passing production-verification checks and from the broader GitHub Actions selection.
+**Latest component validation — 16 December 2026:** all 30 focused installed-site checks passed in CI for Moonlit 0.1.1, with no retries. The [dated hotfix record](results/2026-12-16-moonlit-hotfix.md) and [machine-readable evidence](results/2026-12-16-moonlit-hotfix.json) include the regression, correction, actual runtimes and package/asset traceability. [The case study](case-studies/moonlit-release.md) separates Cheryl's manual review from Codex-assisted automation and records remaining gaps.
+
+The separate broader CI run passed 113 checks, with 21 intentional skips. Its selection and limits are recorded alongside the focused result; the counts are not combined as unique coverage.
+
+**Previous component validation — 15 December 2026:** 27/27 focused installed-site Moonlit checks passed. [The original record](results/2026-12-15-moonlit.md) remains historical evidence. The broader workflow subsequently found a hidden-action regression and a gallery-order fixture assumption; those are documented in the 16 December follow-up. The earlier focused pass is not presented as full-site acceptance.
+
+**Previous component validation — 14 December 2026:** 6/6 Writing release checks passed in 90.4 seconds across desktop/mobile emulation. See [the dated record](results/2026-12-14-writing-polish.md) and [machine-readable evidence](results/2026-12-14-writing-polish.json). This is a fresh run of the public portfolio tests against the installed update. It is separate from the earlier six passing production-verification checks and from the broader GitHub Actions selection.
 
 **Previous component validation — 8 December 2026:** 10/10 side quest checks passed across desktop/mobile emulation, followed by 2/2 focused checks after strengthening the delayed-image assertion. See [the dated record](results/2026-12-08-side-quest.md), including runtime, corrected portrait/landscape fixtures and the two-run validation sequence. These are focused component results; the broader historical selections remain recorded below.
 
@@ -60,7 +69,9 @@ On 5 December 2026, the Mac production performance retest recorded 6/6 passing e
 
 Earlier evidence: all five API checks and both keyboard review-search checks passed on 4 December. Full-page accessibility scans reported undersized colour-theme targets; that finding remains recorded as open. Artwork accessible-name mismatches were fixed and subsequent focused regressions passed. Tonberry was restored and verified after deployment. These dated observations do not assert that the entire site is currently defect-free.
 
-Automated axe checks cover supported rules and attach incomplete results requiring manual review. Chrome mobile emulation does not establish physical-device or Safari coverage. Screenshots, traces and generated reports stay local; this public repository contains selected test code, case studies and concise result summaries.
+Automated axe checks cover supported rules and attach incomplete results requiring manual review. Chrome mobile emulation does not establish physical-device or Safari coverage. Screenshots, traces and generated reports stay outside committed source and are retained as CI artifacts for 14 days; this public repository contains selected test code, case studies and concise result summaries.
+
+For the release process, see [the QA release checklist](docs/release-qa-checklist.md). It separates owner acceptance, automated evidence, deployment and installed-site verification.
 
 ## GitHub Actions
 
@@ -105,3 +116,11 @@ The focused configuration accepts `BASE_URL` for a compatible staging site and `
 ## User journeys
 
 See [the journey and coverage map](docs/user-journeys.md) for reading, review discovery, artwork exploration, keyboard navigation and recovery paths. New journey checks cover keyboard entry, pause-menu focus/navigation and archive pagination boundaries. Broader network-resilience and non-functional checks have been brought across from the site suite; run them with the full suite. The map explicitly identifies manual and outstanding coverage.
+
+## Latest-article and mobile atlas regression
+
+`npm run test:moonlit` runs ten installed-site cases on desktop Chromium, mobile Chromium touch emulation and desktop Firefox. The narrow hero/atlas and project-CTA checks also exercise 393px and 320px layouts in Firefox. This adds 30 executions in its focused configuration, including review filtering/loading; WebKit is outside this component's validated scope. A phone-width desktop Firefox window is not a mobile Firefox device test.
+
+[Moonlit release regression](https://github.com/cherylrowell-stack/bysightalone-qa/actions/workflows/moonlit-release.yml) runs on PRs and relevant main-branch changes, with no retries. It retains reports, JUnit/JSON evidence, screenshots and traces for 14 days. These tests read the installed public site; a PR run does not deploy the application. The existing smoke/regression workflow remains separate.
+
+The focused configuration accepts `BASE_URL`, `BROWSER_EXECUTABLE_PATH` for a Chromium binary, and `MOONLIT_RELAY=1` for an existing trusted outbound proxy. Responses are relayed unchanged with TLS verification enabled. No candidate application code or WordPress credentials are used.

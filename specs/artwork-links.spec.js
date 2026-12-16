@@ -16,11 +16,16 @@ test.describe('Artwork link regression @artwork', () => {
   });
 
   test('gallery caption is included in its link name', async ({ page }, info) => {
-    const link = page.locator('.art-gallery-grid > figure > a').first();
-    const caption = (await link.locator('figcaption').textContent()).trim();
-    expect(caption).not.toBe('');
-    expect(await link.getAttribute('aria-label')).toContain(caption);
-    await expect(link).toHaveAttribute('href', /xenomorph-queen-egg/);
+    const links = page.locator('.art-gallery-grid > figure > a');
+    expect(await links.count()).toBeGreaterThan(0);
+    for (const link of await links.all()) {
+      const caption = (await link.locator('figcaption').textContent()).trim();
+      expect(caption).not.toBe('');
+      expect(await link.getAttribute('aria-label')).toContain(caption);
+    }
+    const xenomorph = links.filter({ hasText: /Xenomorph/i });
+    await expect(xenomorph).toHaveCount(1);
+    await expect(xenomorph).toHaveAttribute('href', /xenomorph-queen-egg/);
     await scanLinkNames(page, info);
   });
 
