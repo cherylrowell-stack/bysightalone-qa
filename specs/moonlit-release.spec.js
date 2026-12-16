@@ -333,3 +333,18 @@ test('@moonlit Narrow atlas keeps its proportions and previews remain usable in 
     await testInfo.attach('atlas measurements', { body: JSON.stringify({ browser: browser.version(), measurements }), contentType: 'application/json' });
     await testInfo.attach('mobile atlas installed', { body: await page.locator('[data-art-atlas]').screenshot({ scale: 'css' }), contentType: 'image/png' });
 });
+
+test('@moonlit Review filtering hides Load more for complete results and restores it after clearing search', async ({ page }) => {
+    await page.goto('/writing/', { waitUntil: 'domcontentloaded' });
+    const search = page.getByRole('searchbox', { name: 'Search reviews' });
+    const load = page.locator('#ck-load');
+    await expect(load).toBeVisible();
+    await search.fill('Halo');
+    await expect(page.locator('#ck-status')).toHaveText('Showing 2 of 2 reviews');
+    await expect(page.locator('#ck-reviews > li:visible')).toHaveCount(2);
+    await expect(load).toBeHidden();
+    await search.fill('');
+    await expect(load).toBeVisible();
+    await load.click();
+    await expect(page.locator('#ck-status')).toHaveText(/Showing (?:18|6) of 70 reviews/);
+});
