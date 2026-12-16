@@ -345,5 +345,6 @@
     "url": "https://github.com/cherylrowell-stack/bysightalone-qa/actions/runs/49643141894",
     "conclusion": "success",
     "scope": "Separate installed-site CI execution; current follow-up adds links only, with the same spec hash. Broader workflow and subsequent runs have separate status."
-  }
+  },
+  "historical_spec_url": "https://github.com/cherylrowell-stack/bysightalone-qa/blob/ad9df10f0a1a1e374ae0da57ae7a1d138d3c5619/specs/moonlit-release.spec.js"
 }

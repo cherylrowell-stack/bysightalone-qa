@@ -53,7 +53,11 @@ On Windows systems with a managed certificate chain, Node may need the system tr
 
 ## Recorded results
 
-**Latest component validation — 15 December 2026:** 27/27 installed-site Moonlit release checks passed with no retries across desktop Chromium, mobile touch emulation and desktop Firefox. See [the dated record](results/2026-12-15-moonlit.md), [machine-readable evidence](results/2026-12-15-moonlit.json) and [case study](case-studies/moonlit-release.md). Cheryl's manual browser review is attributed separately. These are focused results, not a full-site certification.
+**Latest component validation — 16 December 2026:** all 30 focused installed-site checks passed in CI for Moonlit 0.1.1, with no retries. The [dated hotfix record](results/2026-12-16-moonlit-hotfix.md) and [machine-readable evidence](results/2026-12-16-moonlit-hotfix.json) include the regression, correction, actual runtimes and package/asset traceability. [The case study](case-studies/moonlit-release.md) separates Cheryl's manual review from Codex-assisted automation and records remaining gaps.
+
+The separate broader CI run passed 113 checks, with 21 intentional skips. Its selection and limits are recorded alongside the focused result; the counts are not combined as unique coverage.
+
+**Previous component validation — 15 December 2026:** 27/27 focused installed-site Moonlit checks passed. [The original record](results/2026-12-15-moonlit.md) remains historical evidence. The broader workflow subsequently found a hidden-action regression and a gallery-order fixture assumption; those are documented in the 16 December follow-up. The earlier focused pass is not presented as full-site acceptance.
 
 **Previous component validation — 14 December 2026:** 6/6 Writing release checks passed in 90.4 seconds across desktop/mobile emulation. See [the dated record](results/2026-12-14-writing-polish.md) and [machine-readable evidence](results/2026-12-14-writing-polish.json). This is a fresh run of the public portfolio tests against the installed update. It is separate from the earlier six passing production-verification checks and from the broader GitHub Actions selection.
 
@@ -65,7 +69,7 @@ On 5 December 2026, the Mac production performance retest recorded 6/6 passing e
 
 Earlier evidence: all five API checks and both keyboard review-search checks passed on 4 December. Full-page accessibility scans reported undersized colour-theme targets; that finding remains recorded as open. Artwork accessible-name mismatches were fixed and subsequent focused regressions passed. Tonberry was restored and verified after deployment. These dated observations do not assert that the entire site is currently defect-free.
 
-Automated axe checks cover supported rules and attach incomplete results requiring manual review. Chrome mobile emulation does not establish physical-device or Safari coverage. Screenshots, traces and generated reports stay local; this public repository contains selected test code, case studies and concise result summaries.
+Automated axe checks cover supported rules and attach incomplete results requiring manual review. Chrome mobile emulation does not establish physical-device or Safari coverage. Screenshots, traces and generated reports stay outside committed source and are retained as CI artifacts for 14 days; this public repository contains selected test code, case studies and concise result summaries.
 
 For the release process, see [the QA release checklist](docs/release-qa-checklist.md). It separates owner acceptance, automated evidence, deployment and installed-site verification.
 
@@ -115,7 +119,7 @@ See [the journey and coverage map](docs/user-journeys.md) for reading, review di
 
 ## Latest-article and mobile atlas regression
 
-`npm run test:moonlit` runs nine installed-site cases on desktop Chromium, mobile Chromium touch emulation and desktop Firefox. The narrow hero/atlas and project-CTA checks also exercise 393px and 320px layouts in Firefox. This adds 27 executions in its focused configuration; WebKit is outside this component's validated scope. A phone-width desktop Firefox window is not a mobile Firefox device test.
+`npm run test:moonlit` runs ten installed-site cases on desktop Chromium, mobile Chromium touch emulation and desktop Firefox. The narrow hero/atlas and project-CTA checks also exercise 393px and 320px layouts in Firefox. This adds 30 executions in its focused configuration, including review filtering/loading; WebKit is outside this component's validated scope. A phone-width desktop Firefox window is not a mobile Firefox device test.
 
 [Moonlit release regression](https://github.com/cherylrowell-stack/bysightalone-qa/actions/workflows/moonlit-release.yml) runs on PRs and relevant main-branch changes, with no retries. It retains reports, JUnit/JSON evidence, screenshots and traces for 14 days. These tests read the installed public site; a PR run does not deploy the application. The existing smoke/regression workflow remains separate.
 
