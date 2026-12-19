@@ -8,3 +8,6 @@ test-results/
 .DS_Store
 
 portfolio-results.json
+
+# Local QA authentication state and credentials
+playwright/.auth/
