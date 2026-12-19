@@ -57,3 +57,6 @@ Original initialisation command: npx playwright init-agents --loop=codex . Do no
 - Desktop and mobile browser MCP stdio handshakes succeeded (25 tools each); native test MCP handshake succeeded (89 tools, including planner/generator/runner).
 - Synthetic browser execution: blocked. Attempted 12 executions with the system Chromium path; all failed before page navigation because /usr/lib/chromium/chromium was missing. Browser install from Playwright CDN returned HTTP 403. Desktop MCP navigation similarly blocked. No successful browser automation claimed. Retest on a machine with working Chromium/Chrome, then test actual agent invocation in Codex.
 - Nothing was run on the production website. Existing CI workflows, dependency lockfile and main branch remain unchanged.
+
+## WordPress local baseline (added 19 December 2026)
+The local WordPress Playground sandbox is now available: see [WordPress local setup](wordpress-local.md). Start with `npm run wp:local`, then `npm run test:wp-local`. Set `QA_AGENT_BASE_URL` to `http://127.0.0.1:8080` only after fixture readiness and successful identity checks. Do not set QA_AGENT_FIXTURE (static fixture only). Core API and role tests are verified; UI and native Codex agent browser execution still require working Chromium.

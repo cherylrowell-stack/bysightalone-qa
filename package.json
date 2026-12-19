@@ -19,7 +19,9 @@
     "test:firefox": "npm test -- --project=desktop-firefox",
     "test:webkit": "npm test -- --project=desktop-webkit",
     "test:writingpolish": "playwright test --config=playwright.writing-polish.config.js",
-    "test:moonlit": "playwright test --config=playwright.moonlit.config.js"
+    "test:moonlit": "playwright test --config=playwright.moonlit.config.js",
+    "wp:local": "node scripts/start-wordpress-local.cjs",
+    "test:wp-local": "playwright test --config=playwright.wordpress-local.config.js"
   },
   "devDependencies": {
     "@axe-core/playwright": "^4.14.1",

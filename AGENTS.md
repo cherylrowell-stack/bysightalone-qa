@@ -27,3 +27,8 @@
 - Read `docs/codex-qa-setup.md` before invoking agents. Use reviewed project-scoped `.codex/config.toml` and `.codex/agents/` definitions. Ensure explicit local `QA_AGENT_BASE_URL` (port 4173 or 8080) and known candidate build; no production fallback.
 - The separate `playwright.agent.config.js` discovers draft tests in `agent-tests/`, not the existing regression suite. Use the seed for connectivity only; run fixture tests only with `QA_AGENT_FIXTURE=1` and the synthetic fixture server. Never treat the seed as an acceptance test. Promote tests only after review.
 - Native agent regeneration must be reviewed to preserve the local-only workflow and no-auto-skip/no-weaken healer rules. See setup verification status before declaring agents operational.
+
+## Disposable local WordPress
+- Follow `docs/wordpress-local.md`. Start using `npm run wp:local`; use `npm run test:wp-local` for API and permission verification.
+- For port 8080, verify the fixture identity and safeguards before any interaction; use generated local-only accounts as needed and never disclose them. No production import, posting, real email, network integrations or external access.
+- Treat WordPress core fixture results separately from actual website candidate and browser exploration. Load only reviewed local candidates and identify the exact commit before claiming product-specific coverage.
