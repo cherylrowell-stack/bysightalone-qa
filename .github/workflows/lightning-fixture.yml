@@ -1,0 +1,51 @@
+name: Lightning QA harness (synthetic fixture)
+on:
+  push:
+    branches: [main, qa/lightning-agent-playbook]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: lightning-fixture-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  intake:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '24'
+      - run: npm run test:jira-intake
+  browser-fixture:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '24'
+          cache: npm
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium firefox webkit
+      - name: Repeat synthetic fixture checks on five projects
+        run: npm run test:ci-fixture
+      - name: Reject missing, skipped, or flaky fixture checks
+        run: node scripts/verify-ci-fixture.cjs
+      - name: Retain synthetic fixture evidence only
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@v5
+        with:
+          name: lightning-synthetic-fixture
+          path: |
+            playwright-report/ci-fixture/
+            test-results/ci-fixture/
+          retention-days: 14
+          if-no-files-found: warn

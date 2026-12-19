@@ -38,3 +38,8 @@
 - Read the ticket's Class, Build version, Configuration and Reproduction steps fields by name. Distinguish the Live reported build from the exact fix candidate. Flag conflicting details and proposed—not approved—criteria.
 - Map criteria to existing and proposed cases. Keep real ticket text, attachments, credentials and evidence in ignored `jira-local/` or private chat only. Use `npm run --silent qa:jira:intake` with normalized private JSON to check readiness; even a successful validation is not authorization to execute or proof of a verified environment. No product candidate means planning only.
 - The parent agent gathers Jira/PR evidence first and supplies sanitized, relevant candidate context to planner/generator/healer. No access to other projects, no forwarding raw ticket content, and no automatic bug filing or transitions.
+
+## GitHub Actions gates
+- Follow docs/lightning-ci.md. The automatic QA-repository gate uses an isolated synthetic fixture and Jira intake unit tests only; it never establishes a product fix pass. The source repository's change-specific candidate workflows are separate evidence.
+- Existing installed-site workflows are proposed as manual-only with an explicit operator-verified release identifier. Never auto-trigger live regression for a QA PR. Do not claim an operator-entered build proves deployed byte identity. No private ticket data or authenticated state in CI artifacts.
+- Distinguish actual vs expected behaviour; different values are normal for bugs. Flag only conflicting observations of the same state, and proceed with planning when the intended outcome is clear.

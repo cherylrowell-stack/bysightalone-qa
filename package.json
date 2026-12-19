@@ -23,7 +23,8 @@
     "wp:local": "node scripts/start-wordpress-local.cjs",
     "test:wp-local": "playwright test --config=playwright.wordpress-local.config.js",
     "qa:jira:intake": "node scripts/jira-intake.cjs",
-    "test:jira-intake": "node --test jira-intake/intake.test.cjs"
+    "test:jira-intake": "node --test jira-intake/intake.test.cjs",
+    "test:ci-fixture": "playwright test --config=playwright.ci-fixture.config.js"
   },
   "devDependencies": {
     "@axe-core/playwright": "^4.14.1",
