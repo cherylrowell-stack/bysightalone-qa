@@ -1,0 +1,11 @@
+# Project-scoped browser exploration. Trust this reviewed project to load it.
+# Only local QA ports, no personal browser profile or authentication state.
+[mcp_servers.playwright-desktop]
+command = "npx"
+args = ["-y", "@playwright/mcp@0.0.88", "--isolated", "--headless", "--browser", "chrome", "--viewport-size", "1440x900", "--allowed-origins", "http://localhost:4173;http://127.0.0.1:4173;http://localhost:8080;http://127.0.0.1:8080"]
+startup_timeout_sec = 90
+
+[mcp_servers.playwright-mobile]
+command = "npx"
+args = ["-y", "@playwright/mcp@0.0.88", "--isolated", "--headless", "--browser", "chrome", "--mobile", "--allowed-origins", "http://localhost:4173;http://127.0.0.1:4173;http://localhost:8080;http://127.0.0.1:8080"]
+startup_timeout_sec = 90

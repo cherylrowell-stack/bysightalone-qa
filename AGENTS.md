@@ -22,3 +22,8 @@
 - Read `README.md`, `docs/release-qa-checklist.md`, `docs/user-journeys.md`, `case-studies/`, and `docs/agent-test-runs.md`.
 - Existing commands: `npm ci`, `npm run test:smoke`, `npm run test:api`, `npm run test:a11y`, `npm run test:artwork`, `npm run test:tonberry`, `npm run test:sidequest`, `npm run test:writingpolish`, `npm run test:moonlit`, `npm run test:performance`, `npm run test:firefox`, `npm run test:webkit`. Supply verified BASE_URL where relevant. `npm run test:ci` selects only certain tags; inspect scope before claiming full regression.
 - For changes in the separate website source repository, request its PR diff/build identifier and run relevant local candidate tests there first. Keep this repository's installed-release tests and evidence distinct.
+
+## Codex Playwright pilot
+- Read `docs/codex-qa-setup.md` before invoking agents. Use reviewed project-scoped `.codex/config.toml` and `.codex/agents/` definitions. Ensure explicit local `QA_AGENT_BASE_URL` (port 4173 or 8080) and known candidate build; no production fallback.
+- The separate `playwright.agent.config.js` discovers draft tests in `agent-tests/`, not the existing regression suite. Use the seed for connectivity only; run fixture tests only with `QA_AGENT_FIXTURE=1` and the synthetic fixture server. Never treat the seed as an acceptance test. Promote tests only after review.
+- Native agent regeneration must be reviewed to preserve the local-only workflow and no-auto-skip/no-weaken healer rules. See setup verification status before declaring agents operational.
