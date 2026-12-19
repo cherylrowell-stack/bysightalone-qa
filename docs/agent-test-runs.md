@@ -42,3 +42,6 @@ Playwright's planner, generator and healer are a useful starting point: https://
 3. Add QW-11, QW-14, QW-15 in small reviewed PRs; measure runtime; add appropriate a11y/non-functional CI gates. Extend other scenarios by risk.
 4. Establish isolated WordPress (local or staging), least-privilege QA user, private ignored auth state (verify .gitignore), disabled email and cleanup before QW-17. Never store real credentials in the public repo.
 5. Review exploratory and regression reports before filing Jira bugs.
+
+## Network fault pilot
+See [network-fault-runs.md](network-fault-runs.md) for six implemented synthetic response-failure cases, one planned third-party integration charter and explicit mapping to existing product NET-02 through NET-05. The fixture results are technique verification only.

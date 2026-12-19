@@ -28,7 +28,7 @@ Review the actual site candidate and the intended palette, then replace every ex
 QA_VISUAL_CONTRACT_FILE=jira-local/home-visual.json npm run test:home-visual
 ```
 
-On PowerShell set $env:QA_VISUAL_CONTRACT_FILE='jira-local/home-visual.json' and run npm run test:home-visual. No CI dispatch for product tests yet. The heading check covers five emulated configurations; hover is desktop only (three engines); three repetitions each, no retries. Reports and screenshots remain private. Test discovery for the synthetic suite checks 105 executions, including deliberate bad-colour mutations.
+On PowerShell set $env:QA_VISUAL_CONTRACT_FILE='jira-local/home-visual.json' and run npm run test:home-visual. No CI dispatch for product tests yet. The heading check covers five emulated configurations; hover is desktop only (three engines); three repetitions each, no retries. Reports and screenshots remain private. Test discovery for the synthetic suite now checks 195 executions (including network fault cases), including deliberate bad-colour mutations.
 
 ## Exploratory charters (planned)
 

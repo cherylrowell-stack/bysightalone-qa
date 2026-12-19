@@ -46,3 +46,6 @@
 
 ## Home visual regression drafts
 - Follow docs/home-visual-regression.md. Candidate-only checks need a privately reviewed contract and local identity marker matching the product SHA. Keep reports outside public CI artifacts. Do not guess colour values or selectors; no fixture result is a site fix pass. The synthetic red/green colour oracle checks exercise the assertion helpers only.
+
+## Controlled network failures
+- Follow docs/network-fault-runs.md. Do not duplicate existing NET-02 through NET-05 product coverage. Route failure injection is local-only. Identify the exact request and expected fallback or recovery from a reviewed candidate before transferring a synthetic case. No intentional requests to a real external integration, no production failure injection, no load test. Record mock count and UI recovery; do not claim real service outage coverage from synthetic tests.

@@ -5,7 +5,7 @@ The QA repo tests the test harness, not a product candidate, on every PR to main
 | Run | Trigger | Scope |
 | --- | --- | --- |
 | Jira intake | QA PR/push | 10 synthetic unit checks |
-| Harness smoke, accessibility, keyboard, missing-route recovery, visual oracle mutation checks | QA PR/push | 7 synthetic cases across desktop Chromium/Firefox/WebKit and mobile Chromium/WebKit, repeated 3 times (105 executions), one worker, no retry |
+| Harness smoke, accessibility, keyboard, missing-route recovery, visual oracle mutation checks, network fault injection | QA PR/push | 13 synthetic cases across desktop Chromium/Firefox/WebKit and mobile Chromium/WebKit, repeated 3 times (195 executions), one worker, no retry |
 | Product candidate | Source PR | Existing change-specific workflows; other fixes require a reviewed candidate harness and ticket mapping |
 | Installed smoke/API/regression | Manual workflow dispatch | Read-only live site, operator-provided deployed build; existing tag subset only |
 | Moonlit release | Manual workflow dispatch | Existing installed feature suite |

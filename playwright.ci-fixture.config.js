@@ -4,7 +4,7 @@ const baseURL = 'http://127.0.0.1:4173';
 process.env.QA_AGENT_FIXTURE = '1';
 module.exports = defineConfig({
   testDir: './agent-tests',
-  testMatch: ['seed.spec.js', 'connectivity.spec.js', 'ci-fixture.spec.js', 'visual-oracles.spec.js'],
+  testMatch: ['seed.spec.js', 'connectivity.spec.js', 'ci-fixture.spec.js', 'visual-oracles.spec.js', 'network-faults.spec.js'],
   timeout: 30000, workers: 1, retries: 0, repeatEach: 3, forbidOnly: true,
   outputDir: 'test-results/ci-fixture',
   reporter: [
