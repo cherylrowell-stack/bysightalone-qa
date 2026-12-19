@@ -1,18 +1,12 @@
-name: Moonlit release regression
+name: Moonlit release regression (manual live)
 
 on:
-  push:
-    branches: [main]
-    paths:
-      - 'specs/moonlit-release.spec.js'
-      - 'playwright.moonlit.config.js'
-      - 'playwright.config.js'
-      - 'package.json'
-      - 'package-lock.json'
-      - '.github/workflows/moonlit-release.yml'
-  pull_request:
-    branches: [main]
   workflow_dispatch:
+    inputs:
+      reported_build:
+        description: 'Verified deployed release identifier (not the PR SHA)'
+        required: true
+        type: string
 
 permissions:
   contents: read
@@ -25,7 +19,15 @@ jobs:
   installed-release:
     runs-on: ubuntu-latest
     timeout-minutes: 15
+    env:
+      CI: 'true'
+      BASE_URL: https://bysightalone.blog
+      REPORTED_BUILD: ${{ inputs.reported_build }}
     steps:
+      - name: Record operator-selected production build
+        run: |
+          test -n "$REPORTED_BUILD"
+          printf 'Target: %s\nOperator-reported deployed build: %s\n' "$BASE_URL" "$REPORTED_BUILD"
       - uses: actions/checkout@v6
         with:
           persist-credentials: false
@@ -36,7 +38,7 @@ jobs:
       - run: npm ci
       - run: npx playwright install --with-deps chrome firefox
       - name: Verify installed public release
-        run: npm run test:moonlit -- --workers=2
+        run: npm run test:moonlit -- --workers=1 --retries=0
       - name: Retain results and failure evidence
         if: ${{ !cancelled() }}
         uses: actions/upload-artifact@v5

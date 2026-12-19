@@ -1,11 +1,12 @@
-name: Smoke and regression
+name: Smoke and regression (manual live)
 
 on:
-  push:
-    branches: [main]
-  pull_request:
-    branches: [main]
   workflow_dispatch:
+    inputs:
+      reported_build:
+        description: 'Verified deployed release identifier (not the PR SHA)'
+        required: true
+        type: string
 
 permissions:
   contents: read
@@ -20,7 +21,13 @@ jobs:
     timeout-minutes: 15
     env:
       CI: 'true'
+      BASE_URL: https://bysightalone.blog
+      REPORTED_BUILD: ${{ inputs.reported_build }}
     steps:
+      - name: Record operator-selected production build
+        run: |
+          test -n "$REPORTED_BUILD"
+          printf 'Target: %s\nOperator-reported deployed build: %s\n' "$BASE_URL" "$REPORTED_BUILD"
       - uses: actions/checkout@v6
         with:
           persist-credentials: false
@@ -33,7 +40,7 @@ jobs:
       - name: Install Chrome, Firefox, WebKit and system dependencies
         run: npx playwright install --with-deps chrome firefox webkit
       - name: Run desktop and mobile smoke, API and regression tests
-        run: npm run test:ci
+        run: npm run test:ci -- --retries=0
       - name: Upload reports and failure evidence
         if: ${{ !cancelled() }}
         uses: actions/upload-artifact@v5

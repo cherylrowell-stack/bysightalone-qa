@@ -2,6 +2,11 @@ name: Performance (manual)
 
 on:
   workflow_dispatch:
+    inputs:
+      reported_build:
+        description: 'Verified deployed release identifier (not the PR SHA)'
+        required: true
+        type: string
 
 permissions:
   contents: read
@@ -16,7 +21,13 @@ jobs:
     timeout-minutes: 15
     env:
       CI: 'true'
+      BASE_URL: https://bysightalone.blog
+      REPORTED_BUILD: ${{ inputs.reported_build }}
     steps:
+      - name: Record operator-selected production build
+        run: |
+          test -n "$REPORTED_BUILD"
+          printf 'Target: %s\nOperator-reported deployed build: %s\n' "$BASE_URL" "$REPORTED_BUILD"
       - uses: actions/checkout@v6
         with:
           persist-credentials: false
