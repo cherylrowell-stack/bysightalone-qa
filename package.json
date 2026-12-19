@@ -24,7 +24,8 @@
     "test:wp-local": "playwright test --config=playwright.wordpress-local.config.js",
     "qa:jira:intake": "node scripts/jira-intake.cjs",
     "test:jira-intake": "node --test jira-intake/intake.test.cjs",
-    "test:ci-fixture": "playwright test --config=playwright.ci-fixture.config.js"
+    "test:ci-fixture": "playwright test --config=playwright.ci-fixture.config.js",
+    "test:home-visual": "playwright test --config=playwright.home-visual.config.js"
   },
   "devDependencies": {
     "@axe-core/playwright": "^4.14.1",

@@ -1,0 +1,30 @@
+const { test, expect } = require('@playwright/test');
+const { readContract } = require('../qa-helpers/visual-contract.cjs');
+const { assertHoverColour } = require('../qa-helpers/home-visual.cjs');
+const c = readContract();
+test('Home article text uses the approved hover colour and can leave hover state', async ({ page }) => {
+  const origin = new URL(c.target).origin;
+  await page.route('**/*', route => new URL(route.request().url()).origin === origin ? route.continue() : route.abort());
+  const response = await page.goto('/');
+  expect(response.status()).toBe(200);
+  expect(new URL(page.url()).origin).toBe(origin);
+  const target = page.locator(c.hoverTargetSelector);
+  const text = target.locator(c.hoverTextSelector);
+  await expect(target).toHaveCount(1); await expect(text).toHaveCount(1);
+  await expect(text).toBeVisible();
+  await target.scrollIntoViewIfNeeded();
+  // Start outside the card and capture the initial state without clicking.
+  const box = await target.boundingBox();
+  const viewport = page.viewportSize();
+  const outside = [{x:1,y:1},{x:viewport.width-2,y:1},{x:1,y:viewport.height-2}].find(p=>p.x<box.x||p.x>box.x+box.width||p.y<box.y||p.y>box.y+box.height);
+  expect(outside, 'Need a clear point outside the hovered card').toBeTruthy();
+  await page.mouse.move(outside.x,outside.y);
+  await expect.poll(()=>target.evaluate(e=>e.matches(':hover'))).toBe(false);
+  const normal = await text.evaluate(e=>getComputedStyle(e).color);
+  await target.hover();
+  await expect(text).toHaveCSS('color', c.hoverColor);
+  assertHoverColour(await text.evaluate(e=>getComputedStyle(e).color), c.hoverColor);
+  await page.mouse.move(outside.x,outside.y);
+  await expect.poll(()=>target.evaluate(e=>e.matches(':hover'))).toBe(false);
+  await expect(text).toHaveCSS('color', normal);
+});

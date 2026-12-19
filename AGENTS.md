@@ -43,3 +43,6 @@
 - Follow docs/lightning-ci.md. The automatic QA-repository gate uses an isolated synthetic fixture and Jira intake unit tests only; it never establishes a product fix pass. The source repository's change-specific candidate workflows are separate evidence.
 - Existing installed-site workflows are proposed as manual-only with an explicit operator-verified release identifier. Never auto-trigger live regression for a QA PR. Do not claim an operator-entered build proves deployed byte identity. No private ticket data or authenticated state in CI artifacts.
 - Distinguish actual vs expected behaviour; different values are normal for bugs. Flag only conflicting observations of the same state, and proceed with planning when the intended outcome is clear.
+
+## Home visual regression drafts
+- Follow docs/home-visual-regression.md. Candidate-only checks need a privately reviewed contract and local identity marker matching the product SHA. Keep reports outside public CI artifacts. Do not guess colour values or selectors; no fixture result is a site fix pass. The synthetic red/green colour oracle checks exercise the assertion helpers only.
