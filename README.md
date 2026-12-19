@@ -7,6 +7,7 @@ Selected automated tests and case studies covering accessibility, missing-conten
 | Area | Checks |
 | --- | --- |
 | Core smoke | Home, Writing, Artwork and About responses/headings/viewport; homepage path destinations and return navigation; article links; real 404 responses and recovery |
+| QA Vault | Four homepage pathways, responsive 4/2/1-column layout, keyboard/touch navigation and return, public Vault content and exact portfolio-link destinations |
 | Writing flows | Review search/platform combinations, empty-state reset, load-more ordering/count, original-link metadata and navigation initialisation |
 | Writing release | More Poetry/card/arrow alignment, CTA consistency, shared A/B/X/Y controls and tags, artwork-only highlight, review frame/spacing, backgrounds and palette changes |
 | Artwork flows | Search/empty/reset, category toggles, real preview image and destination, mouse/touch close |
@@ -26,6 +27,7 @@ Install Node.js and Google Chrome, then run:
 ```sh
 npm ci
 npm run test:smoke
+npm test -- --grep @qa-vault --workers=1 --retries=0
 npm run test:api
 npm run test:a11y
 npm run test:artwork

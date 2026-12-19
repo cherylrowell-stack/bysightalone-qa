@@ -3,6 +3,7 @@
 | Journey | Steps and expected outcome | Automated coverage | Remaining manual work |
 | --- | --- | --- | --- |
 | Discover the site | Home → choose Writing/Artwork/About → heading matches → brand returns home | smoke.spec.js | Visual clarity on physical devices |
+| Explore the QA Vault | Home → four pathways fit the viewport → keyboard/touch opens Vault → case studies, automation and tool links match → return home | qa-vault.spec.js (@smoke, @qa-vault); desktop Chrome/Firefox/WebKit and mobile Chrome configured | Visual crop, focus appearance, physical devices, external destination availability and screen-reader review |
 | Read a journal entry | Home → select article → matching URL and title | smoke.spec.js | Reading comfort, text zoom |
 | Read the latest article | Home → newest public article/date → matching title → brand returns home with one panel | moonlit-release.spec.js, Chromium desktop/mobile and desktop Firefox | Physical devices and screen readers |
 | Browse poetry and shared controls | Writing → More Poetry → next/previous cards → consistent CTAs; shared letters/tags fit; switch palettes | writing-polish.spec.js, Chromium desktop/mobile emulation | Physical phones, Safari/Firefox, glyph appearance, text zoom and screen readers |
