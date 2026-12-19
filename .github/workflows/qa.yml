@@ -7,6 +7,14 @@ on:
         description: 'Verified deployed release identifier (not the PR SHA)'
         required: true
         type: string
+      test_selection:
+        description: 'Read-only live selection (QA Vault runs the focused suite three times)'
+        required: false
+        type: choice
+        default: smoke-regression
+        options:
+          - smoke-regression
+          - qa-vault
 
 permissions:
   contents: read
@@ -23,6 +31,7 @@ jobs:
       CI: 'true'
       BASE_URL: https://bysightalone.blog
       REPORTED_BUILD: ${{ inputs.reported_build }}
+      TEST_SELECTION: ${{ inputs.test_selection || 'smoke-regression' }}
     steps:
       - name: Record operator-selected production build
         run: |
@@ -40,7 +49,12 @@ jobs:
       - name: Install Chrome, Firefox, WebKit and system dependencies
         run: npx playwright install --with-deps chrome firefox webkit
       - name: Run desktop and mobile smoke, API and regression tests
-        run: npm run test:ci -- --retries=0
+        run: |
+          case "$TEST_SELECTION" in
+            qa-vault) npm test -- --grep @qa-vault --repeat-each=3 --retries=0 --workers=1 ;;
+            smoke-regression) npm run test:ci -- --retries=0 ;;
+            *) echo 'Unknown test selection' >&2; exit 1 ;;
+          esac
       - name: Upload reports and failure evidence
         if: ${{ !cancelled() }}
         uses: actions/upload-artifact@v5
