@@ -60,3 +60,6 @@ Original initialisation command: npx playwright init-agents --loop=codex . Do no
 
 ## WordPress local baseline (added 19 December 2026)
 The local WordPress Playground sandbox is now available: see [WordPress local setup](wordpress-local.md). Start with `npm run wp:local`, then `npm run test:wp-local`. Set `QA_AGENT_BASE_URL` to `http://127.0.0.1:8080` only after fixture readiness and successful identity checks. Do not set QA_AGENT_FIXTURE (static fixture only). Core API and role tests are verified; UI and native Codex agent browser execution still require working Chromium.
+
+## Jira-driven intake (added 19 December 2026)
+See [Jira QA workflow](jira-qa-workflow.md). The existing ChatGPT Atlassian connection has been read-tested against BSAQA; the optional local Codex read-only MCP transport requires separate OAuth and remains disabled by default until authorised. Private normalized intakes can be checked with npm run --silent qa:jira:intake; validator readiness is not proof of actual candidate or approval. No ticket data or credentials belong in the repository.

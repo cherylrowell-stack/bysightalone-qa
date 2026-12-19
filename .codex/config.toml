@@ -9,3 +9,11 @@ startup_timeout_sec = 90
 command = "npx"
 args = ["-y", "@playwright/mcp@0.0.88", "--isolated", "--headless", "--browser", "chrome", "--mobile", "--allowed-origins", "http://localhost:4173;http://127.0.0.1:4173;http://localhost:8080;http://127.0.0.1:8080"]
 startup_timeout_sec = 90
+
+# Optional direct Jira read-only transport. Existing ChatGPT Atlassian connection is separate.
+# Enable explicitly after local OAuth review; keep write/destructive tools unavailable.
+[mcp_servers.atlassian-qa]
+url = "https://mcp.atlassian.com/v2/mcp"
+enabled = false
+enabled_tools = ["getAccessibleAtlassianResources", "getJiraIssue", "searchJiraIssuesUsingJql"]
+startup_timeout_sec = 30

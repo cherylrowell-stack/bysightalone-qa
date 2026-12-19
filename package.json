@@ -21,7 +21,9 @@
     "test:writingpolish": "playwright test --config=playwright.writing-polish.config.js",
     "test:moonlit": "playwright test --config=playwright.moonlit.config.js",
     "wp:local": "node scripts/start-wordpress-local.cjs",
-    "test:wp-local": "playwright test --config=playwright.wordpress-local.config.js"
+    "test:wp-local": "playwright test --config=playwright.wordpress-local.config.js",
+    "qa:jira:intake": "node scripts/jira-intake.cjs",
+    "test:jira-intake": "node --test jira-intake/intake.test.cjs"
   },
   "devDependencies": {
     "@axe-core/playwright": "^4.14.1",

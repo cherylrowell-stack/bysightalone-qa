@@ -11,3 +11,6 @@ portfolio-results.json
 
 # Local QA authentication state and credentials
 playwright/.auth/
+
+# Private Jira intake records and unredacted QA evidence
+jira-local/

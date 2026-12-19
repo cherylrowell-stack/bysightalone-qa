@@ -1,0 +1,23 @@
+{
+  "key": "BSAQA-999999",
+  "summary": "Synthetic example only",
+  "description": "Example local heading differs from approved design reference",
+  "configuration": "Synthetic Windows Chrome",
+  "buildVersion": "Example reported build",
+  "severity": "C",
+  "reproductionSteps": [
+    "Open local example"
+  ],
+  "acceptanceCriteria": [
+    "Heading follows approved reference"
+  ],
+  "criteriaReviewed": false,
+  "ambiguities": [],
+  "testPlanReviewed": false,
+  "candidate": {
+    "sha": null,
+    "url": null,
+    "verified": false,
+    "kind": null
+  }
+}

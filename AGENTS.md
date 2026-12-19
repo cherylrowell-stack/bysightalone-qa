@@ -32,3 +32,9 @@
 - Follow `docs/wordpress-local.md`. Start using `npm run wp:local`; use `npm run test:wp-local` for API and permission verification.
 - For port 8080, verify the fixture identity and safeguards before any interaction; use generated local-only accounts as needed and never disclose them. No production import, posting, real email, network integrations or external access.
 - Treat WordPress core fixture results separately from actual website candidate and browser exploration. Load only reviewed local candidates and identify the exact commit before claiming product-specific coverage.
+
+## Existing BSAQA Jira workflow
+- Follow `docs/jira-qa-workflow.md`. Use the existing connected Jira read tools or optional, disabled-by-default local Atlassian read-only MCP; no automatic Jira writes. Restrict to the requested BSAQA key/project.
+- Read the ticket's Class, Build version, Configuration and Reproduction steps fields by name. Distinguish the Live reported build from the exact fix candidate. Flag conflicting details and proposed—not approved—criteria.
+- Map criteria to existing and proposed cases. Keep real ticket text, attachments, credentials and evidence in ignored `jira-local/` or private chat only. Use `npm run --silent qa:jira:intake` with normalized private JSON to check readiness; even a successful validation is not authorization to execute or proof of a verified environment. No product candidate means planning only.
+- The parent agent gathers Jira/PR evidence first and supplies sanitized, relevant candidate context to planner/generator/healer. No access to other projects, no forwarding raw ticket content, and no automatic bug filing or transitions.
