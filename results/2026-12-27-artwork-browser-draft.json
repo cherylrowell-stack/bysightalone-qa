@@ -1,0 +1,883 @@
+{
+  "date": "2026-12-27",
+  "kind": "standalone-artwork-draft-validation",
+  "production_tested": false,
+  "candidate": {
+    "name": "Moonlit-Artwork-Browser-Draft-1.html",
+    "saved_revision": 3,
+    "sha256": "fc9dcd15f48f2b43e892949ed7a0e5b412f19e9385e15014b6abe088e3b3c4c1",
+    "bytes": 7258845
+  },
+  "test_source": {
+    "base_commit": "2aa2cc935191332893fe8c8d5a148fd90bbb12e8",
+    "initial_commit": "e835cf6a3f39c10cc33b66922100cc27787e0671",
+    "corrected_commit": "1cc838dfedde6b7c5f0d5fe8d66fffd361547ca5",
+    "spec_sha256": "7e4f455b46358b5750224f103cae978894959eeba857b2e3d91732752ffa1348"
+  },
+  "runtime": {
+    "os": "Debian GNU/Linux 13.7, Linux x86_64",
+    "node": "24.24.0",
+    "playwright": "1.63.0",
+    "browser": "Firefox 155.0, Playwright build 1543",
+    "viewport": "1440 x 900; responsive assertions also resize to 320, 393, 600 and 768 pixels",
+    "physical_device": false
+  },
+  "runs": [
+    {
+      "name": "initial-firefox-diagnostic",
+      "passed": 23,
+      "failed": 3,
+      "skipped": 0,
+      "repetitions": 1,
+      "duration_ms": 113801.202
+    },
+    {
+      "name": "full-confirmation-before-oracle-correction",
+      "startTime": "2026-12-27T18:03:58.611Z",
+      "duration": 357473.082,
+      "expected": 69,
+      "skipped": 0,
+      "unexpected": 9,
+      "flaky": 0,
+      "workers": 1,
+      "retries": 0,
+      "repetitions": 3,
+      "test_commit": "e835cf6a3f39c10cc33b66922100cc27787e0671"
+    },
+    {
+      "name": "corrected-keyboard-retest",
+      "startTime": "2026-12-27T18:11:25.563Z",
+      "duration": 23867.864,
+      "expected": 3,
+      "skipped": 0,
+      "unexpected": 0,
+      "flaky": 0,
+      "workers": 1,
+      "retries": 0,
+      "repetitions": 3,
+      "test_commit": "1cc838dfedde6b7c5f0d5fe8d66fffd361547ca5"
+    }
+  ],
+  "current_case_outcome": {
+    "passed_scenarios": 24,
+    "failed_scenarios": 2,
+    "scenarios": 26,
+    "executions_per_scenario": 3,
+    "passed_executions": 72,
+    "failed_executions": 6,
+    "skipped": 0,
+    "note": "Consolidated by replacing the three invalid ADB-11 oracle failures with its three successful corrected retests. This is not a single clean 78-test run."
+  },
+  "environment_gaps": [
+    {
+      "project": "draft-desktop-chromium",
+      "status": "blocked-before-product-interaction",
+      "reason": "Google Chrome 159.0.8154.112 launch denied by OS socket permissions."
+    },
+    {
+      "project": "draft-mobile-chromium",
+      "status": "not-executed",
+      "reason": "The shared Chromium launch was blocked; the combined attempt was stopped before this project."
+    },
+    {
+      "project": "draft-desktop-webkit",
+      "status": "blocked-before-product-interaction",
+      "reason": "WebKit 26.6 build 2359 probe failed because libgtk-4.so.1 and libgraphene-1.0.so.0 are unavailable; system dependency installation lacked privileges."
+    },
+    {
+      "project": "draft-mobile-webkit",
+      "status": "not-executed",
+      "reason": "The shared WebKit host prerequisites are unavailable."
+    }
+  ],
+  "guard_checks": {
+    "production_url_refused": "passed",
+    "non_loopback_url_refused": "passed",
+    "mismatched_candidate_checksum_refused": "passed"
+  },
+  "findings": [
+    {
+      "id": "DRAFT-01",
+      "test": "ADB-22 list",
+      "classification": "confirmed product accessibility defect",
+      "rule": "label-content-name-mismatch",
+      "axe_impact": "serious",
+      "affected_cards": 19,
+      "failed_repetitions": 3,
+      "summary": "The explicit accessible name does not contain the visible card wording, including the View artwork action."
+    },
+    {
+      "id": "DRAFT-02",
+      "test": "ADB-21",
+      "classification": "confirmed product error-handling defect",
+      "failed_repetitions": 3,
+      "summary": "A malformed #artwork-% fragment throws malformed URI sequence. Ordinary valid anchors and search still work."
+    }
+  ],
+  "oracle_correction": {
+    "test": "ADB-11",
+    "initial_observation": {
+      "activeTag": "DIALOG",
+      "activeId": "artworkDialog",
+      "modalContainsFocus": true
+    },
+    "explanation": "Native scrollable dialog focus was valid; the test incorrectly required the last button. The corrected assertion checks containment, forward traversal, Escape and focus return. No product code was changed.",
+    "retest_passed": 3
+  },
+  "cases": [
+    {
+      "title": "ADB-01 list contains all 19 unique artworks and every thumbnail loads",
+      "results": [
+        {
+          "title": "ADB-01 list contains all 19 unique artworks and every thumbnail loads",
+          "project": "draft-desktop-firefox",
+          "status": "passed",
+          "retry": 0,
+          "duration_ms": 10713,
+          "source_run": "full-confirmation"
+        },
+        {
+          "title": "ADB-01 list contains all 19 unique artworks and every thumbnail loads",
+          "project": "draft-desktop-firefox",
+          "status": "passed",
+          "retry": 0,
+          "duration_ms": 7135,
+          "source_run": "full-confirmation"
+        },
+        {
+          "title": "ADB-01 list contains all 19 unique artworks and every thumbnail loads",
+          "project": "draft-desktop-firefox",
+          "status": "passed",
+          "retry": 0,
+          "duration_ms": 10329,
+          "source_run": "full-confirmation"
+        }
+      ]
+    },
+    {
+      "title": "ADB-02 each category has the reviewed membership and correct count",
+      "results": [
+        {
+          "title": "ADB-02 each category has the reviewed membership and correct count",
+          "project": "draft-desktop-firefox",
+          "status": "passed",
+          "retry": 0,
+          "duration_ms": 3838,
+          "source_run": "full-confirmation"
+        },
+        {
+          "title": "ADB-02 each category has the reviewed membership and correct count",
+          "project": "draft-desktop-firefox",
+          "status": "passed",
+          "retry": 0,
+          "duration_ms": 3369,
+          "source_run": "full-confirmation"
+        },
+        {
+          "title": "ADB-02 each category has the reviewed membership and correct count",
+          "project": "draft-desktop-firefox",
+          "status": "passed",
+          "retry": 0,
+          "duration_ms": 3512,
+          "source_run": "full-confirmation"
+        }
+      ]
+    },
+    {
+      "title": "ADB-03 title searches ignore case and surrounding whitespace",
+      "results": [
+        {
+          "title": "ADB-03 title searches ignore case and surrounding whitespace",
+          "project": "draft-desktop-firefox",
+          "status": "passed",
+          "retry": 0,
+          "duration_ms": 1935,
+          "source_run": "full-confirmation"
+        },
+        {
+          "title": "ADB-03 title searches ignore case and surrounding whitespace",
+          "project": "draft-desktop-firefox",
+          "status": "passed",
+          "retry": 0,
+          "duration_ms": 1848,
+          "source_run": "full-confirmation"
+        },
+        {
+          "title": "ADB-03 title searches ignore case and surrounding whitespace",
+          "project": "draft-desktop-firefox",
+          "status": "passed",
+          "retry": 0,
+          "duration_ms": 1932,
+          "source_run": "full-confirmation"
+        }
+      ]
+    },
+    {
+      "title": "ADB-04 category and search intersect without showing unrelated artwork",
+      "results": [
+        {
+          "title": "ADB-04 category and search intersect without showing unrelated artwork",
+          "project": "draft-desktop-firefox",
+          "status": "passed",
+          "retry": 0,
+          "duration_ms": 1874,
+          "source_run": "full-confirmation"
+        },
+        {
+          "title": "ADB-04 category and search intersect without showing unrelated artwork",
+          "project": "draft-desktop-firefox",
+          "status": "passed",
+          "retry": 0,
+          "duration_ms": 1665,
+          "source_run": "full-confirmation"
+        },
+        {
+          "title": "ADB-04 category and search intersect without showing unrelated artwork",
+          "project": "draft-desktop-firefox",
+          "status": "passed",
+          "retry": 0,
+          "duration_ms": 1748,
+          "source_run": "full-confirmation"
+        }
+      ]
+    },
+    {
+      "title": "ADB-05 no-match and reset recover in both views with no duplicated notes",
+      "results": [
+        {
+          "title": "ADB-05 no-match and reset recover in both views with no duplicated notes",
+          "project": "draft-desktop-firefox",
+          "status": "passed",
+          "retry": 0,
+          "duration_ms": 4014,
+          "source_run": "full-confirmation"
+        },
+        {
+          "title": "ADB-05 no-match and reset recover in both views with no duplicated notes",
+          "project": "draft-desktop-firefox",
+          "status": "passed",
+          "retry": 0,
+          "duration_ms": 3879,
+          "source_run": "full-confirmation"
+        },
+        {
+          "title": "ADB-05 no-match and reset recover in both views with no duplicated notes",
+          "project": "draft-desktop-firefox",
+          "status": "passed",
+          "retry": 0,
+          "duration_ms": 3355,
+          "source_run": "full-confirmation"
+        }
+      ]
+    },
+    {
+      "title": "ADB-06 changing views preserves category, query and results",
+      "results": [
+        {
+          "title": "ADB-06 changing views preserves category, query and results",
+          "project": "draft-desktop-firefox",
+          "status": "passed",
+          "retry": 0,
+          "duration_ms": 3935,
+          "source_run": "full-confirmation"
+        },
+        {
+          "title": "ADB-06 changing views preserves category, query and results",
+          "project": "draft-desktop-firefox",
+          "status": "passed",
+          "retry": 0,
+          "duration_ms": 3949,
+          "source_run": "full-confirmation"
+        },
+        {
+          "title": "ADB-06 changing views preserves category, query and results",
+          "project": "draft-desktop-firefox",
+          "status": "passed",
+          "retry": 0,
+          "duration_ms": 2823,
+          "source_run": "full-confirmation"
+        }
+      ]
+    },
+    {
+      "title": "ADB-07 map locations expose matching previews for hover or keyboard focus",
+      "results": [
+        {
+          "title": "ADB-07 map locations expose matching previews for hover or keyboard focus",
+          "project": "draft-desktop-firefox",
+          "status": "passed",
+          "retry": 0,
+          "duration_ms": 2718,
+          "source_run": "full-confirmation"
+        },
+        {
+          "title": "ADB-07 map locations expose matching previews for hover or keyboard focus",
+          "project": "draft-desktop-firefox",
+          "status": "passed",
+          "retry": 0,
+          "duration_ms": 3072,
+          "source_run": "full-confirmation"
+        },
+        {
+          "title": "ADB-07 map locations expose matching previews for hover or keyboard focus",
+          "project": "draft-desktop-firefox",
+          "status": "passed",
+          "retry": 0,
+          "duration_ms": 2372,
+          "source_run": "full-confirmation"
+        }
+      ]
+    },
+    {
+      "title": "ADB-08 mouse or touch on a location opens the matching artwork",
+      "results": [
+        {
+          "title": "ADB-08 mouse or touch on a location opens the matching artwork",
+          "project": "draft-desktop-firefox",
+          "status": "passed",
+          "retry": 0,
+          "duration_ms": 2981,
+          "source_run": "full-confirmation"
+        },
+        {
+          "title": "ADB-08 mouse or touch on a location opens the matching artwork",
+          "project": "draft-desktop-firefox",
+          "status": "passed",
+          "retry": 0,
+          "duration_ms": 3334,
+          "source_run": "full-confirmation"
+        },
+        {
+          "title": "ADB-08 mouse or touch on a location opens the matching artwork",
+          "project": "draft-desktop-firefox",
+          "status": "passed",
+          "retry": 0,
+          "duration_ms": 2072,
+          "source_run": "full-confirmation"
+        }
+      ]
+    },
+    {
+      "title": "ADB-09 detail presents Koi with image, metadata fields and draft status",
+      "results": [
+        {
+          "title": "ADB-09 detail presents Koi with image, metadata fields and draft status",
+          "project": "draft-desktop-firefox",
+          "status": "passed",
+          "retry": 0,
+          "duration_ms": 2508,
+          "source_run": "full-confirmation"
+        },
+        {
+          "title": "ADB-09 detail presents Koi with image, metadata fields and draft status",
+          "project": "draft-desktop-firefox",
+          "status": "passed",
+          "retry": 0,
+          "duration_ms": 3135,
+          "source_run": "full-confirmation"
+        },
+        {
+          "title": "ADB-09 detail presents Koi with image, metadata fields and draft status",
+          "project": "draft-desktop-firefox",
+          "status": "passed",
+          "retry": 0,
+          "duration_ms": 3074,
+          "source_run": "full-confirmation"
+        }
+      ]
+    },
+    {
+      "title": "ADB-09 detail presents Lightning & Odin with image, metadata fields and draft status",
+      "results": [
+        {
+          "title": "ADB-09 detail presents Lightning & Odin with image, metadata fields and draft status",
+          "project": "draft-desktop-firefox",
+          "status": "passed",
+          "retry": 0,
+          "duration_ms": 2802,
+          "source_run": "full-confirmation"
+        },
+        {
+          "title": "ADB-09 detail presents Lightning & Odin with image, metadata fields and draft status",
+          "project": "draft-desktop-firefox",
+          "status": "passed",
+          "retry": 0,
+          "duration_ms": 3269,
+          "source_run": "full-confirmation"
+        },
+        {
+          "title": "ADB-09 detail presents Lightning & Odin with image, metadata fields and draft status",
+          "project": "draft-desktop-firefox",
+          "status": "passed",
+          "retry": 0,
+          "duration_ms": 2989,
+          "source_run": "full-confirmation"
+        }
+      ]
+    },
+    {
+      "title": "ADB-09 detail presents Tonberry with Lantern with image, metadata fields and draft status",
+      "results": [
+        {
+          "title": "ADB-09 detail presents Tonberry with Lantern with image, metadata fields and draft status",
+          "project": "draft-desktop-firefox",
+          "status": "passed",
+          "retry": 0,
+          "duration_ms": 4161,
+          "source_run": "full-confirmation"
+        },
+        {
+          "title": "ADB-09 detail presents Tonberry with Lantern with image, metadata fields and draft status",
+          "project": "draft-desktop-firefox",
+          "status": "passed",
+          "retry": 0,
+          "duration_ms": 6164,
+          "source_run": "full-confirmation"
+        },
+        {
+          "title": "ADB-09 detail presents Tonberry with Lantern with image, metadata fields and draft status",
+          "project": "draft-desktop-firefox",
+          "status": "passed",
+          "retry": 0,
+          "duration_ms": 4392,
+          "source_run": "full-confirmation"
+        }
+      ]
+    },
+    {
+      "title": "ADB-10 X, back-to-collection and Escape close and restore list focus",
+      "results": [
+        {
+          "title": "ADB-10 X, back-to-collection and Escape close and restore list focus",
+          "project": "draft-desktop-firefox",
+          "status": "passed",
+          "retry": 0,
+          "duration_ms": 3373,
+          "source_run": "full-confirmation"
+        },
+        {
+          "title": "ADB-10 X, back-to-collection and Escape close and restore list focus",
+          "project": "draft-desktop-firefox",
+          "status": "passed",
+          "retry": 0,
+          "duration_ms": 3684,
+          "source_run": "full-confirmation"
+        },
+        {
+          "title": "ADB-10 X, back-to-collection and Escape close and restore list focus",
+          "project": "draft-desktop-firefox",
+          "status": "passed",
+          "retry": 0,
+          "duration_ms": 4182,
+          "source_run": "full-confirmation"
+        }
+      ]
+    },
+    {
+      "title": "ADB-11 keyboard focus stays in the modal and Escape returns to the selected artwork",
+      "results": [
+        {
+          "title": "ADB-11 keyboard focus stays in the modal and Escape returns to the selected artwork",
+          "project": "draft-desktop-firefox",
+          "status": "passed",
+          "retry": 0,
+          "duration_ms": 7038,
+          "source_run": "keyboard-retest"
+        },
+        {
+          "title": "ADB-11 keyboard focus stays in the modal and Escape returns to the selected artwork",
+          "project": "draft-desktop-firefox",
+          "status": "passed",
+          "retry": 0,
+          "duration_ms": 4619,
+          "source_run": "keyboard-retest"
+        },
+        {
+          "title": "ADB-11 keyboard focus stays in the modal and Escape returns to the selected artwork",
+          "project": "draft-desktop-firefox",
+          "status": "passed",
+          "retry": 0,
+          "duration_ms": 4404,
+          "source_run": "keyboard-retest"
+        }
+      ]
+    },
+    {
+      "title": "ADB-12 direct artwork anchors survive reload and close without leaving the draft",
+      "results": [
+        {
+          "title": "ADB-12 direct artwork anchors survive reload and close without leaving the draft",
+          "project": "draft-desktop-firefox",
+          "status": "passed",
+          "retry": 0,
+          "duration_ms": 6529,
+          "source_run": "full-confirmation"
+        },
+        {
+          "title": "ADB-12 direct artwork anchors survive reload and close without leaving the draft",
+          "project": "draft-desktop-firefox",
+          "status": "passed",
+          "retry": 0,
+          "duration_ms": 7532,
+          "source_run": "full-confirmation"
+        },
+        {
+          "title": "ADB-12 direct artwork anchors survive reload and close without leaving the draft",
+          "project": "draft-desktop-firefox",
+          "status": "passed",
+          "retry": 0,
+          "duration_ms": 6187,
+          "source_run": "full-confirmation"
+        }
+      ]
+    },
+    {
+      "title": "ADB-13 browser back and forward restore the artwork route correctly",
+      "results": [
+        {
+          "title": "ADB-13 browser back and forward restore the artwork route correctly",
+          "project": "draft-desktop-firefox",
+          "status": "passed",
+          "retry": 0,
+          "duration_ms": 1897,
+          "source_run": "full-confirmation"
+        },
+        {
+          "title": "ADB-13 browser back and forward restore the artwork route correctly",
+          "project": "draft-desktop-firefox",
+          "status": "passed",
+          "retry": 0,
+          "duration_ms": 2587,
+          "source_run": "full-confirmation"
+        },
+        {
+          "title": "ADB-13 browser back and forward restore the artwork route correctly",
+          "project": "draft-desktop-firefox",
+          "status": "passed",
+          "retry": 0,
+          "duration_ms": 1703,
+          "source_run": "full-confirmation"
+        }
+      ]
+    },
+    {
+      "title": "ADB-14 proposed share link is exact and copy gives a usable result or selected fallback",
+      "results": [
+        {
+          "title": "ADB-14 proposed share link is exact and copy gives a usable result or selected fallback",
+          "project": "draft-desktop-firefox",
+          "status": "passed",
+          "retry": 0,
+          "duration_ms": 1533,
+          "source_run": "full-confirmation"
+        },
+        {
+          "title": "ADB-14 proposed share link is exact and copy gives a usable result or selected fallback",
+          "project": "draft-desktop-firefox",
+          "status": "passed",
+          "retry": 0,
+          "duration_ms": 2275,
+          "source_run": "full-confirmation"
+        },
+        {
+          "title": "ADB-14 proposed share link is exact and copy gives a usable result or selected fallback",
+          "project": "draft-desktop-firefox",
+          "status": "passed",
+          "retry": 0,
+          "duration_ms": 1416,
+          "source_run": "full-confirmation"
+        }
+      ]
+    },
+    {
+      "title": "ADB-15 each palette changes the map and UI without breaking image proportions",
+      "results": [
+        {
+          "title": "ADB-15 each palette changes the map and UI without breaking image proportions",
+          "project": "draft-desktop-firefox",
+          "status": "passed",
+          "retry": 0,
+          "duration_ms": 3201,
+          "source_run": "full-confirmation"
+        },
+        {
+          "title": "ADB-15 each palette changes the map and UI without breaking image proportions",
+          "project": "draft-desktop-firefox",
+          "status": "passed",
+          "retry": 0,
+          "duration_ms": 5183,
+          "source_run": "full-confirmation"
+        },
+        {
+          "title": "ADB-15 each palette changes the map and UI without breaking image proportions",
+          "project": "draft-desktop-firefox",
+          "status": "passed",
+          "retry": 0,
+          "duration_ms": 2937,
+          "source_run": "full-confirmation"
+        }
+      ]
+    },
+    {
+      "title": "ADB-16 hover instruction and collection note centre beneath the map at responsive widths",
+      "results": [
+        {
+          "title": "ADB-16 hover instruction and collection note centre beneath the map at responsive widths",
+          "project": "draft-desktop-firefox",
+          "status": "passed",
+          "retry": 0,
+          "duration_ms": 1783,
+          "source_run": "full-confirmation"
+        },
+        {
+          "title": "ADB-16 hover instruction and collection note centre beneath the map at responsive widths",
+          "project": "draft-desktop-firefox",
+          "status": "passed",
+          "retry": 0,
+          "duration_ms": 3502,
+          "source_run": "full-confirmation"
+        },
+        {
+          "title": "ADB-16 hover instruction and collection note centre beneath the map at responsive widths",
+          "project": "draft-desktop-firefox",
+          "status": "passed",
+          "retry": 0,
+          "duration_ms": 2204,
+          "source_run": "full-confirmation"
+        }
+      ]
+    },
+    {
+      "title": "ADB-17 A world of your own is smaller on mobile while the intro remains readable",
+      "results": [
+        {
+          "title": "ADB-17 A world of your own is smaller on mobile while the intro remains readable",
+          "project": "draft-desktop-firefox",
+          "status": "passed",
+          "retry": 0,
+          "duration_ms": 1628,
+          "source_run": "full-confirmation"
+        },
+        {
+          "title": "ADB-17 A world of your own is smaller on mobile while the intro remains readable",
+          "project": "draft-desktop-firefox",
+          "status": "passed",
+          "retry": 0,
+          "duration_ms": 2728,
+          "source_run": "full-confirmation"
+        },
+        {
+          "title": "ADB-17 A world of your own is smaller on mobile while the intro remains readable",
+          "project": "draft-desktop-firefox",
+          "status": "passed",
+          "retry": 0,
+          "duration_ms": 1383,
+          "source_run": "full-confirmation"
+        }
+      ]
+    },
+    {
+      "title": "ADB-18 list, map and long-title detail fit a 320px viewport",
+      "results": [
+        {
+          "title": "ADB-18 list, map and long-title detail fit a 320px viewport",
+          "project": "draft-desktop-firefox",
+          "status": "passed",
+          "retry": 0,
+          "duration_ms": 2345,
+          "source_run": "full-confirmation"
+        },
+        {
+          "title": "ADB-18 list, map and long-title detail fit a 320px viewport",
+          "project": "draft-desktop-firefox",
+          "status": "passed",
+          "retry": 0,
+          "duration_ms": 4046,
+          "source_run": "full-confirmation"
+        },
+        {
+          "title": "ADB-18 list, map and long-title detail fit a 320px viewport",
+          "project": "draft-desktop-firefox",
+          "status": "passed",
+          "retry": 0,
+          "duration_ms": 2722,
+          "source_run": "full-confirmation"
+        }
+      ]
+    },
+    {
+      "title": "ADB-19 Phone preview switches the collection into one column without clipping",
+      "results": [
+        {
+          "title": "ADB-19 Phone preview switches the collection into one column without clipping",
+          "project": "draft-desktop-firefox",
+          "status": "passed",
+          "retry": 0,
+          "duration_ms": 2248,
+          "source_run": "full-confirmation"
+        },
+        {
+          "title": "ADB-19 Phone preview switches the collection into one column without clipping",
+          "project": "draft-desktop-firefox",
+          "status": "passed",
+          "retry": 0,
+          "duration_ms": 2149,
+          "source_run": "full-confirmation"
+        },
+        {
+          "title": "ADB-19 Phone preview switches the collection into one column without clipping",
+          "project": "draft-desktop-firefox",
+          "status": "passed",
+          "retry": 0,
+          "duration_ms": 1640,
+          "source_run": "full-confirmation"
+        }
+      ]
+    },
+    {
+      "title": "ADB-20 unknown artwork anchors leave the collection usable",
+      "results": [
+        {
+          "title": "ADB-20 unknown artwork anchors leave the collection usable",
+          "project": "draft-desktop-firefox",
+          "status": "passed",
+          "retry": 0,
+          "duration_ms": 1589,
+          "source_run": "full-confirmation"
+        },
+        {
+          "title": "ADB-20 unknown artwork anchors leave the collection usable",
+          "project": "draft-desktop-firefox",
+          "status": "passed",
+          "retry": 0,
+          "duration_ms": 1458,
+          "source_run": "full-confirmation"
+        },
+        {
+          "title": "ADB-20 unknown artwork anchors leave the collection usable",
+          "project": "draft-desktop-firefox",
+          "status": "passed",
+          "retry": 0,
+          "duration_ms": 1503,
+          "source_run": "full-confirmation"
+        }
+      ]
+    },
+    {
+      "title": "ADB-21 malformed artwork anchors do not crash the browser controls",
+      "results": [
+        {
+          "title": "ADB-21 malformed artwork anchors do not crash the browser controls",
+          "project": "draft-desktop-firefox",
+          "status": "failed",
+          "retry": 0,
+          "duration_ms": 4736,
+          "source_run": "full-confirmation"
+        },
+        {
+          "title": "ADB-21 malformed artwork anchors do not crash the browser controls",
+          "project": "draft-desktop-firefox",
+          "status": "failed",
+          "retry": 0,
+          "duration_ms": 5059,
+          "source_run": "full-confirmation"
+        },
+        {
+          "title": "ADB-21 malformed artwork anchors do not crash the browser controls",
+          "project": "draft-desktop-firefox",
+          "status": "failed",
+          "retry": 0,
+          "duration_ms": 4499,
+          "source_run": "full-confirmation"
+        }
+      ]
+    },
+    {
+      "title": "ADB-22 detail passes supported automated WCAG A/AA checks",
+      "results": [
+        {
+          "title": "ADB-22 detail passes supported automated WCAG A/AA checks",
+          "project": "draft-desktop-firefox",
+          "status": "passed",
+          "retry": 0,
+          "duration_ms": 3838,
+          "source_run": "full-confirmation"
+        },
+        {
+          "title": "ADB-22 detail passes supported automated WCAG A/AA checks",
+          "project": "draft-desktop-firefox",
+          "status": "passed",
+          "retry": 0,
+          "duration_ms": 3392,
+          "source_run": "full-confirmation"
+        },
+        {
+          "title": "ADB-22 detail passes supported automated WCAG A/AA checks",
+          "project": "draft-desktop-firefox",
+          "status": "passed",
+          "retry": 0,
+          "duration_ms": 4103,
+          "source_run": "full-confirmation"
+        }
+      ]
+    },
+    {
+      "title": "ADB-22 list passes supported automated WCAG A/AA checks",
+      "results": [
+        {
+          "title": "ADB-22 list passes supported automated WCAG A/AA checks",
+          "project": "draft-desktop-firefox",
+          "status": "failed",
+          "retry": 0,
+          "duration_ms": 8442,
+          "source_run": "full-confirmation"
+        },
+        {
+          "title": "ADB-22 list passes supported automated WCAG A/AA checks",
+          "project": "draft-desktop-firefox",
+          "status": "failed",
+          "retry": 0,
+          "duration_ms": 6354,
+          "source_run": "full-confirmation"
+        },
+        {
+          "title": "ADB-22 list passes supported automated WCAG A/AA checks",
+          "project": "draft-desktop-firefox",
+          "status": "failed",
+          "retry": 0,
+          "duration_ms": 9121,
+          "source_run": "full-confirmation"
+        }
+      ]
+    },
+    {
+      "title": "ADB-22 map passes supported automated WCAG A/AA checks",
+      "results": [
+        {
+          "title": "ADB-22 map passes supported automated WCAG A/AA checks",
+          "project": "draft-desktop-firefox",
+          "status": "passed",
+          "retry": 0,
+          "duration_ms": 5242,
+          "source_run": "full-confirmation"
+        },
+        {
+          "title": "ADB-22 map passes supported automated WCAG A/AA checks",
+          "project": "draft-desktop-firefox",
+          "status": "passed",
+          "retry": 0,
+          "duration_ms": 6245,
+          "source_run": "full-confirmation"
+        },
+        {
+          "title": "ADB-22 map passes supported automated WCAG A/AA checks",
+          "project": "draft-desktop-firefox",
+          "status": "passed",
+          "retry": 0,
+          "duration_ms": 7970,
+          "source_run": "full-confirmation"
+        }
+      ]
+    }
+  ]
+}

@@ -90,7 +90,7 @@ Run the automatic selection locally with `npm run test:ci`. These checks validat
 
 The optional artwork list and shareable-detail proposal has its own test-only configuration. See [the draft coverage and run instructions](docs/artwork-browser-draft.md) before running `npm run test:artwork-draft`. It requires the saved HTML file, its recorded SHA256 and an explicit loopback URL; the runner never defaults to production. The existing smoke/installed-release workflows are unchanged.
 
-The five configured projects cover desktop Chromium, Firefox and WebKit plus mobile Chromium/WebKit emulation, with three repetitions and no retries. Configured projects are not proof that their runtimes were available or that the tests passed. Actual results and environment gaps are recorded separately.
+The five configured projects cover desktop Chromium, Firefox and WebKit plus mobile Chromium/WebKit emulation, with three repetitions and no retries. Configured projects are not proof that their runtimes were available or that the tests passed. Actual results and environment gaps are recorded separately in [the 27 December draft QA record](results/2026-12-27-artwork-browser-draft.md): 24 of 26 scenarios currently pass in Firefox, with two confirmed draft defects. This is not a deployed-release result.
 
 ## Core smoke coverage
 
