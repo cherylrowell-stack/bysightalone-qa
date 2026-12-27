@@ -11,6 +11,7 @@ Selected automated tests and case studies covering accessibility, missing-conten
 | Writing flows | Review search/platform combinations, empty-state reset, load-more ordering/count, original-link metadata and navigation initialisation |
 | Writing release | More Poetry/card/arrow alignment, CTA consistency, shared A/B/X/Y controls and tags, artwork-only highlight, review frame/spacing, backgrounds and palette changes |
 | Artwork flows | Search/empty/reset, category toggles, real preview image and destination, mouse/touch close |
+| Artwork browser draft | Separate checksum-verified draft suite: map/list state, thumbnails, filters, artwork anchors/details, keyboard, mobile geometry and accessibility; not installed-site evidence |
 | Public REST API | Discovery, published posts and detail retrieval, pagination, public page slugs, structured errors |
 | Accessibility | Axe scans of Home, Writing, Artwork and About using supported WCAG A/AA rules; review-search keyboard flow |
 | Artwork regression | Captions match accessible names; deck labels stay correct when changing selection; Tonberry search, image loading, filters and navigation |
@@ -85,6 +86,12 @@ Both workflows retain HTML reports, JUnit results, metric attachments and any fa
 
 Run the automatic selection locally with `npm run test:ci`. These checks validate the public production site; they do not deploy or preview the code in a pull request, and a site/network outage can fail a run. Workflow structure follows [Playwright CI guidance](https://playwright.dev/docs/ci-intro) and [GitHub workflow syntax](https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-syntax).
 
+## Artwork browser draft
+
+The optional artwork list and shareable-detail proposal has its own test-only configuration. See [the draft coverage and run instructions](docs/artwork-browser-draft.md) before running `npm run test:artwork-draft`. It requires the saved HTML file, its recorded SHA256 and an explicit loopback URL; the runner never defaults to production. The existing smoke/installed-release workflows are unchanged.
+
+The five configured projects cover desktop Chromium, Firefox and WebKit plus mobile Chromium/WebKit emulation, with three repetitions and no retries. Configured projects are not proof that their runtimes were available or that the tests passed. The [27 December fix-verification record](results/2026-12-27-artwork-browser-fixes.md) records all 26 scenarios passing in Firefox across 78 executions, with no retries or skips, after correcting both draft defects. The [original findings](results/2026-12-27-artwork-browser-draft.md) remain historical evidence. Other engine/manual coverage gaps remain; this is not a deployed-release result.
+
 ## Core smoke coverage
 
 `npm run test:smoke` exercises the main public journeys on both viewports. The checks use the current page content for the selected journal article, preserve review ordering when loading more, verify external review destinations without opening third-party sites, and assert actual HTTP 404 responses rather than accepting a missing-page message served with HTTP 200. Map preview checks confirm the selected image loads and that its full-size link points to the expected artwork.
@@ -126,3 +133,4 @@ See [the journey and coverage map](docs/user-journeys.md) for reading, review di
 [Moonlit release regression](https://github.com/cherylrowell-stack/bysightalone-qa/actions/workflows/moonlit-release.yml) runs on PRs and relevant main-branch changes, with no retries. It retains reports, JUnit/JSON evidence, screenshots and traces for 14 days. These tests read the installed public site; a PR run does not deploy the application. The existing smoke/regression workflow remains separate.
 
 The focused configuration accepts `BASE_URL`, `BROWSER_EXECUTABLE_PATH` for a Chromium binary, and `MOONLIT_RELAY=1` for an existing trusted outbound proxy. Responses are relayed unchanged with TLS verification enabled. No candidate application code or WordPress credentials are used.
+
