@@ -196,7 +196,7 @@ test.describe('Artwork browser draft @artwork-draft', () => {
   });
 
   test('ADB-12 direct artwork anchors survive reload and close without leaving the draft', async ({ page }) => {
-    for (const [slug, title] of [['koi', 'Koi'], ['lightning-and-odin', 'Lightning & Odin']]) {
+    for (const [slug, title] of [['koi', 'Koi'], ['lightning-and-odin', 'Lightning & Odin'], ['ko%69', 'Koi']]) {
       await page.goto('/#artwork-' + slug);
       await expect(page.locator('#detailTitle')).toHaveText(title);
       await expect(dialog(page)).toBeVisible();
@@ -318,11 +318,19 @@ test.describe('Artwork browser draft @artwork-draft', () => {
     await expect(cards(page)).toHaveCount(2);
   });
 
-  test('ADB-21 malformed artwork anchors do not crash the browser controls', async ({ page }) => {
-    await page.goto('/#artwork-%');
-    await expect(dialog(page)).toBeHidden();
-    await page.getByRole('searchbox').fill('Koi');
-    await expect(cards(page)).toHaveCount(2);
+  test('ADB-21 malformed artwork anchors recover without runtime errors', async ({ page }) => {
+    for (const fragment of ['%', '%2', '%E0%A4%A']) {
+      await page.goto('/#artwork-' + fragment);
+      await expect(dialog(page)).toBeHidden();
+      await page.getByRole('searchbox').fill('Koi');
+      await expect(cards(page)).toHaveCount(2);
+      await page.locator('#artList [data-artwork="koi"]').click();
+      await expect(page.locator('#detailTitle')).toHaveText('Koi');
+      await expect(dialog(page)).toBeVisible();
+      await page.goto('/#artwork-' + fragment);
+      await expect(dialog(page)).toBeHidden();
+      await expect(page.getByRole('searchbox')).toBeVisible();
+    }
   });
 
   for (const surface of ['list', 'map', 'detail']) {
