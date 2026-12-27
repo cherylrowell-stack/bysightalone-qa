@@ -14,12 +14,12 @@ The test code is CommonJS and stays separate from installed-site tests, candidat
 npm ci
 npx playwright install --with-deps chromium firefox webkit
 export ARTWORK_DRAFT_FILE="/absolute/path/Moonlit-Artwork-Browser-Draft-1.html"
-export ARTWORK_DRAFT_SHA256="fc9dcd15f48f2b43e892949ed7a0e5b412f19e9385e15014b6abe088e3b3c4c1"
+export ARTWORK_DRAFT_SHA256="cda5d753092569e7c9bfff68dda4d362f5fc1ea4234c3ba55409a2e7ff484afd"
 export ARTWORK_DRAFT_URL="http://127.0.0.1:4173/"
 npm run test:artwork-draft
 ```
 
-That checksum identifies saved revision 3, 7,258,845 bytes, reviewed on 27 December 2026. A later product edit needs a separately recorded new checksum and a fresh affected run; do not silently replace the candidate identity merely to get a pass.
+That checksum identifies fixed saved revision 4, 7,258,936 bytes, reviewed on 27 December 2026. The [original revision-3 QA record](../results/2026-12-27-artwork-browser-draft.md) retains the earlier candidate identity and findings. A later product edit needs a separately recorded new checksum and a fresh affected run; do not silently replace the candidate identity merely to get a pass.
 
 PowerShell uses `$env:ARTWORK_DRAFT_FILE='C:\path\Moonlit-Artwork-Browser-Draft-1.html'`, `$env:ARTWORK_DRAFT_SHA256='…'` and `$env:ARTWORK_DRAFT_URL='http://127.0.0.1:4173/'` before the same npm command. Use the complete checksum above instead of the ellipsis. The test runner manages the test server; do not start another server on that port.
 
@@ -34,10 +34,10 @@ An installed Chromium-family browser may be selected using `BROWSER_EXECUTABLE_P
 | ADB-07–08 | Desktop hover or keyboard preview matches its marker; mouse or emulated touch opens the matching detail |
 | ADB-09 (three examples) | Koi, Tonberry and Lightning detail images, type labels, three metadata fields and provisional-copy status |
 | ADB-10–11 | X, return and Escape dismissal; focus return; modal keyboard containment |
-| ADB-12–14 | Direct anchors, reload, browser back/forward, exact proposed public link, copy success or a genuinely selected manual-copy fallback |
+| ADB-12–14 | Direct and encoded-valid anchors, reload, browser back/forward, exact proposed public link, copy success or a genuinely selected manual-copy fallback |
 | ADB-15 | Three palette/map variants, real image decode and unchanged source proportions |
 | ADB-16–19 | Map instruction and note alignment, smaller mobile eyebrow, 320px overflow/long-title modal, Phone preview |
-| ADB-20–21 | Unknown and malformed artwork anchors recover without runtime errors |
+| ADB-20–21 | Unknown artwork anchors, malformed percent/UTF-8 fragments and recovery from an open dialog without runtime errors |
 | ADB-22 (three surfaces) | Supported automated WCAG A/AA checks on list, map and artwork dialog, including incomplete results for manual review |
 
 There are **26 distinct scenarios**. The default configuration has five emulated projects and three independent repetitions: **390 configured executions**, one worker, zero retries. Discovery is not execution evidence; consult the dated result record for actual results, unavailable engines, errors and exclusions.
