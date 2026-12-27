@@ -184,7 +184,9 @@ test.describe('Artwork browser draft @artwork-draft', () => {
       })), null, 2),
       contentType: 'application/json',
     });
-    await expect(page.locator('#backToCollection')).toBeFocused();
+    // A native scrollable dialog can itself receive focus in Firefox.
+    // Assert containment, rather than assuming a particular last tab stop.
+    expect(await dialog(page).evaluate(el => el.contains(document.activeElement))).toBe(true);
     for (let tab = 0; tab < 8; tab++) {
       await page.keyboard.press('Tab');
       expect(await dialog(page).evaluate(el => el.contains(document.activeElement))).toBe(true);
