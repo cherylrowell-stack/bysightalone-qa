@@ -25,7 +25,8 @@
     "qa:jira:intake": "node scripts/jira-intake.cjs",
     "test:jira-intake": "node --test jira-intake/intake.test.cjs",
     "test:ci-fixture": "playwright test --config=playwright.ci-fixture.config.js",
-    "test:home-visual": "playwright test --config=playwright.home-visual.config.js"
+    "test:home-visual": "playwright test --config=playwright.home-visual.config.js",
+    "test:artwork-draft": "playwright test --config=playwright.artwork-draft.config.js"
   },
   "devDependencies": {
     "@axe-core/playwright": "^4.14.1",
