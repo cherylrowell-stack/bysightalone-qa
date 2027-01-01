@@ -34,6 +34,8 @@ jobs:
           node-version: '24'
           cache: npm
       - run: npm ci
+      - name: Verify explicit environment configuration
+        run: npm run test:environment
       - run: npx playwright install --with-deps chromium firefox webkit
       - name: Repeat synthetic fixture checks on five projects
         run: npm run test:ci-fixture
