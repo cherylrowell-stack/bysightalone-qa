@@ -15,14 +15,26 @@ if (!['http:', 'https:'].includes(parsedTarget.protocol) || parsedTarget.usernam
   throw new Error('BASE_URL must be an HTTP(S) URL without embedded credentials.');
 }
 
+// Only reviewed local targets and explicitly authorised production are accepted.
+if (parsedTarget.pathname !== '/' || parsedTarget.search || parsedTarget.hash) {
+  throw new Error('BASE_URL must identify an origin without a path, query or fragment.');
+}
+const production = parsedTarget.origin === 'https://bysightalone.blog';
+const local = parsedTarget.protocol === 'http:' &&
+  ['localhost', '127.0.0.1', '[::1]'].includes(parsedTarget.hostname) &&
+  ['4173', '8080'].includes(parsedTarget.port);
+if (!production && !local) throw new Error('BASE_URL target is not approved.');
+if (production && (process.env.QA_ALLOW_PRODUCTION !== '1' || !process.env.REPORTED_BUILD?.trim())) {
+  throw new Error('Production requires QA_ALLOW_PRODUCTION=1 and a nonblank REPORTED_BUILD.');
+}
 
 module.exports = defineConfig({
   testDir: './specs',
   timeout: 45000,
   expect: { timeout: 10000 },
-  workers: 2,
-  retries: process.env.CI ? 1 : 0,
-  forbidOnly: !!process.env.CI,
+  workers: production ? 1 : 2,
+  retries: production ? 0 : (process.env.CI ? 1 : 0),
+  forbidOnly: production || !!process.env.CI,
   reporter: [['list'], ['html', { open: 'never' }], ...(process.env.CI ? [['junit', { outputFile: 'test-results/results.xml' }]] : [])],
   use: {
     baseURL: parsedTarget.href,
