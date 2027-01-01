@@ -38,6 +38,8 @@ jobs:
         run: npm run test:environment
       - name: Verify release identity contract with isolated fixtures
         run: npm run test:release-identity
+      - name: Verify release preflight with mocked HTTP responses
+        run: node --test environment-tests/release-preflight.test.cjs
       - run: npx playwright install --with-deps chromium firefox webkit
       - name: Repeat synthetic fixture checks on five projects
         run: npm run test:ci-fixture
