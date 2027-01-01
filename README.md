@@ -78,13 +78,15 @@ For the release process, see [the QA release checklist](docs/release-qa-checklis
 
 ## GitHub Actions
 
-[Smoke and regression](https://github.com/cherylrowell-stack/bysightalone-qa/actions/workflows/qa.yml) runs on pushes to main, pull requests targeting main, and manual dispatch. It installs locked dependencies and Google Chrome on Ubuntu with Node 24, then runs page smoke checks, the public API contracts, artwork-link checks, Tonberry regressions across desktop/mobile projects, and side quest/Writing release checks on Chromium desktop/mobile. These two component groups explicitly skip Firefox/WebKit until validated on those engines. API checks execute once on desktop. One worker limits traffic to the live site. CI allows one retry and forbids accidentally committed test.only calls; inspect retries rather than treating a flaky pass as conclusive.
+The automatic QA-repository PR/push gate is separate from installed-site verification: it runs synthetic fixture checks and Jira intake unit tests, not product acceptance tests. See [Lightning CI](docs/lightning-ci.md) for scope and limitations.
 
-[Performance (manual)](https://github.com/cherylrowell-stack/bysightalone-qa/actions/workflows/performance.yml) is separate. In Actions, select that workflow and choose Run workflow. It repeats performance tests three times on each project with one worker and no retries. Live-site network variability means these results do not gate normal pushes/PRs.
+[Smoke and regression (manual live)](https://github.com/cherylrowell-stack/bysightalone-qa/actions/workflows/qa.yml) runs only through manual workflow dispatch. Supply the independently checked deployed release identifier in `reported_build` (not the PR SHA). Select smoke-regression or the focused QA Vault suite. The workflow installs locked dependencies and Chrome, Firefox and WebKit on Ubuntu with Node 24. It runs the selected read-only checks with one worker and no retries; QA Vault checks repeat three times. API checks execute once on desktop. Side quest and Writing release checks retain their Chromium-only scope.
 
-Both workflows retain HTML reports, JUnit results, metric attachments and any failure screenshots/traces as downloadable artifacts for 14 days, including when tests fail. They use read-only repository permissions and no site credentials or deployment steps. Full-page accessibility scans remain available through npm run test:a11y; the known target-size issue is not suppressed or included in this initial smoke/regression gate.
+[Performance (manual)](https://github.com/cherylrowell-stack/bysightalone-qa/actions/workflows/performance.yml) also requires `reported_build`. It repeats performance tests three times on each selected project with one worker and no retries. Live-site network variability means these results do not gate normal pushes/PRs.
 
-Run the automatic selection locally with `npm run test:ci`. These checks validate the public production site; they do not deploy or preview the code in a pull request, and a site/network outage can fail a run. Workflow structure follows [Playwright CI guidance](https://playwright.dev/docs/ci-intro) and [GitHub workflow syntax](https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-syntax).
+Both workflows retain HTML reports, JUnit results, metric attachments and failure screenshots/traces as downloadable artifacts for 14 days, including when tests fail unless cancelled. They use read-only repository permissions and no site credentials or deployment steps. Full-page accessibility scans remain available through `npm run test:a11y`; the known target-size issue is not suppressed or included in the smoke/regression selection.
+
+To reproduce the smoke/regression selection locally, explicitly set `BASE_URL` to a verified, approved target and run `npm run test:ci -- --retries=0`. Production runs require explicit authorisation and must remain read-only and low-rate. These checks do not deploy or preview PR code. The operator-entered build identifier is a label, not independent proof of deployed byte identity. A site/network outage can fail a run. Workflow structure follows [Playwright CI guidance](https://playwright.dev/docs/ci-intro) and [GitHub workflow syntax](https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-syntax).
 
 ## Artwork browser draft
 
@@ -96,13 +98,13 @@ The five configured projects cover desktop Chromium, Firefox and WebKit plus mob
 
 `npm run test:smoke` exercises the main public journeys on both viewports. The checks use the current page content for the selected journal article, preserve review ordering when loading more, verify external review destinations without opening third-party sites, and assert actual HTTP 404 responses rather than accepting a missing-page message served with HTTP 200. Map preview checks confirm the selected image loads and that its full-size link points to the expected artwork.
 
-Files: [page/navigation smoke](specs/smoke.spec.js), [Writing flows](specs/writing.spec.js), [Artwork flows](specs/artwork-flows.spec.js). Existing [Tonberry regressions](specs/tonberry.spec.js) cover that specific artwork across navigation and deck selection. All core checks carry `@smoke`, so the existing push/PR workflow includes them automatically. Performance checks remain separate.
+Files: [page/navigation smoke](specs/smoke.spec.js), [Writing flows](specs/writing.spec.js), [Artwork flows](specs/artwork-flows.spec.js). Existing [Tonberry regressions](specs/tonberry.spec.js) cover that specific artwork across navigation and deck selection. All core checks carry `@smoke`, so the manual live smoke/regression selection includes them. Performance checks remain separate.
 
-Latest core smoke validation: **47 passed, 5 intentional API skips** in the complete automatic selection on desktop/mobile. See [coverage and validation details](results/2026-12-05-core-smoke.md).
+Latest core smoke validation: **47 passed, 5 intentional API skips** in the historical automatic selection on desktop/mobile. See [coverage and validation details](results/2026-12-05-core-smoke.md).
 
 ## Firefox and WebKit
 
-Desktop Firefox and WebKit now run the core smoke and artwork regressions in the automatic workflow, alongside the existing Chrome projects. Use `npm run test:firefox` or `npm run test:webkit` locally after `npx playwright install --with-deps firefox webkit`. API contracts remain covered by desktop Chrome; performance measurements remain Chrome-only because the throttling uses CDP. WebKit engine coverage is not a test of installed Safari or physical iOS devices.
+Desktop Firefox and WebKit now run the core smoke and artwork regressions in the manual live smoke/regression workflow, alongside the existing Chrome projects. Use `npm run test:firefox` or `npm run test:webkit` locally after `npx playwright install --with-deps firefox webkit`. API contracts remain covered by desktop Chrome; performance measurements remain Chrome-only because the throttling uses CDP. WebKit engine coverage is not a test of installed Safari or physical iOS devices.
 
 Firefox compatibility: Playwright is pinned to 1.63.0 while investigating the upstream Firefox ARIA crash in 1.65.x. See [runtime investigation](case-studies/firefox-runtime.md). Do not update the package and browser binaries independently.
 
@@ -130,7 +132,7 @@ See [the journey and coverage map](docs/user-journeys.md) for reading, review di
 
 `npm run test:moonlit` runs ten installed-site cases on desktop Chromium, mobile Chromium touch emulation and desktop Firefox. The narrow hero/atlas and project-CTA checks also exercise 393px and 320px layouts in Firefox. This adds 30 executions in its focused configuration, including review filtering/loading; WebKit is outside this component's validated scope. A phone-width desktop Firefox window is not a mobile Firefox device test.
 
-[Moonlit release regression](https://github.com/cherylrowell-stack/bysightalone-qa/actions/workflows/moonlit-release.yml) runs on PRs and relevant main-branch changes, with no retries. It retains reports, JUnit/JSON evidence, screenshots and traces for 14 days. These tests read the installed public site; a PR run does not deploy the application. The existing smoke/regression workflow remains separate.
+[Moonlit release regression](https://github.com/cherylrowell-stack/bysightalone-qa/actions/workflows/moonlit-release.yml) runs only through manual workflow dispatch with a required operator-verified deployed release identifier, one worker and no retries. It retains reports, JUnit/JSON evidence, screenshots and traces for 14 days. These tests read the installed public site; the workflow does not deploy the application or validate PR candidate code. The existing smoke/regression workflow remains separate.
 
 The focused configuration accepts `BASE_URL`, `BROWSER_EXECUTABLE_PATH` for a Chromium binary, and `MOONLIT_RELAY=1` for an existing trusted outbound proxy. Responses are relayed unchanged with TLS verification enabled. No candidate application code or WordPress credentials are used.
 
