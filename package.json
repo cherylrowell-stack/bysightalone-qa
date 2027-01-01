@@ -23,6 +23,7 @@
     "wp:local": "node scripts/start-wordpress-local.cjs",
     "test:wp-local": "playwright test --config=playwright.wordpress-local.config.js",
     "qa:jira:intake": "node scripts/jira-intake.cjs",
+    "test:release-identity": "node --test environment-tests/release-identity.test.cjs",
     "test:environment": "node --test environment-tests/environment.test.cjs",
     "test:jira-intake": "node --test jira-intake/intake.test.cjs",
     "test:ci-fixture": "playwright test --config=playwright.ci-fixture.config.js",
