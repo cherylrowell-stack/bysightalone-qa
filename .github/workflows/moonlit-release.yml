@@ -8,6 +8,10 @@ on:
         required: true
         type: boolean
         default: false
+      release_manifest:
+        description: 'Reviewed package manifest JSON (not live-derived hashes)'
+        required: true
+        type: string
       reported_build:
         description: 'Verified deployed release identifier (not the PR SHA)'
         required: true
@@ -28,6 +32,7 @@ jobs:
       CI: 'true'
       BASE_URL: https://bysightalone.blog
       QA_ALLOW_PRODUCTION: ${{ inputs.authorise_production && '1' || '0' }}
+      RELEASE_MANIFEST: ${{ inputs.release_manifest }}
       REPORTED_BUILD: ${{ inputs.reported_build }}
     steps:
       - name: Record operator-selected production build
@@ -43,6 +48,8 @@ jobs:
           node-version: '24'
           cache: npm
       - run: npm ci
+      - name: Verify reviewed release assets before browser tests
+        run: node scripts/release-preflight.cjs
       - run: npx playwright install --with-deps chrome firefox
       - name: Verify installed public release
         run: npm run test:moonlit -- --workers=1 --retries=0
