@@ -41,7 +41,7 @@ npm run test:performance
 
 Use `npm run test:desktop` or `npm run test:mobile` for each project, and `npm test` for all selected tests. View results with `npm run test:report`.
 
-The suite defaults to the public live site. Set `BASE_URL` to a compatible staging installation to change the target. The checks perform read-only API requests and browser interactions. Requests use two workers by default.
+The main suite requires an explicit `BASE_URL`; missing, blank, malformed and credential-bearing URLs are rejected. Set it to a verified, approved target before running the commands above. Never target production without explicit authorisation. Run `npm run test:environment` to check configuration validation without launching browsers. The checks perform read-only API requests and browser interactions. Requests use two workers by default.
 
 On Windows systems with a managed certificate chain, Node may need the system trust store. In PowerShell, set `$env:NODE_USE_SYSTEM_CA='1'` before running API checks if certificate-chain errors occur.
 
@@ -78,7 +78,7 @@ For the release process, see [the QA release checklist](docs/release-qa-checklis
 
 ## GitHub Actions
 
-The automatic QA-repository PR/push gate is separate from installed-site verification: it runs synthetic fixture checks and Jira intake unit tests, not product acceptance tests. See [Lightning CI](docs/lightning-ci.md) for scope and limitations.
+The automatic QA-repository PR/push gate is separate from installed-site verification: it runs environment configuration regression checks, synthetic fixture checks and Jira intake unit tests, not product acceptance tests. See [Lightning CI](docs/lightning-ci.md) for scope and limitations.
 
 [Smoke and regression (manual live)](https://github.com/cherylrowell-stack/bysightalone-qa/actions/workflows/qa.yml) runs only through manual workflow dispatch. Supply the independently checked deployed release identifier in `reported_build` (not the PR SHA). Select smoke-regression or the focused QA Vault suite. The workflow installs locked dependencies and Chrome, Firefox and WebKit on Ubuntu with Node 24. It runs the selected read-only checks with one worker and no retries; QA Vault checks repeat three times. API checks execute once on desktop. Side quest and Writing release checks retain their Chromium-only scope.
 
