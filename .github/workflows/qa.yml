@@ -3,6 +3,11 @@ name: Smoke and regression (manual live)
 on:
   workflow_dispatch:
     inputs:
+      authorise_production:
+        description: 'I authorise this read-only production run'
+        required: true
+        type: boolean
+        default: false
       reported_build:
         description: 'Verified deployed release identifier (not the PR SHA)'
         required: true
@@ -30,12 +35,14 @@ jobs:
     env:
       CI: 'true'
       BASE_URL: https://bysightalone.blog
+      QA_ALLOW_PRODUCTION: ${{ inputs.authorise_production && '1' || '0' }}
       REPORTED_BUILD: ${{ inputs.reported_build }}
       TEST_SELECTION: ${{ inputs.test_selection || 'smoke-regression' }}
     steps:
       - name: Record operator-selected production build
         run: |
-          test -n "$REPORTED_BUILD"
+          test "$QA_ALLOW_PRODUCTION" = 1
+          test -n "${REPORTED_BUILD//[[:space:]]/}"
           printf 'Target: %s\nOperator-reported deployed build: %s\n' "$BASE_URL" "$REPORTED_BUILD"
       - uses: actions/checkout@v6
         with:
