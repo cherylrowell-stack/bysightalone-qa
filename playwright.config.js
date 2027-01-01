@@ -1,5 +1,21 @@
 const { defineConfig } = require('@playwright/test');
 
+// An explicit target is mandatory; never silently test the public site.
+const baseURL = process.env.BASE_URL?.trim();
+if (!baseURL) {
+  throw new Error('BASE_URL is required. Set an explicitly verified target before running Playwright tests.');
+}
+let parsedTarget;
+try {
+  parsedTarget = new URL(baseURL);
+} catch {
+  throw new Error('BASE_URL must be an absolute HTTP or HTTPS URL.');
+}
+if (!['http:', 'https:'].includes(parsedTarget.protocol) || parsedTarget.username || parsedTarget.password) {
+  throw new Error('BASE_URL must be an HTTP(S) URL without embedded credentials.');
+}
+
+
 module.exports = defineConfig({
   testDir: './specs',
   timeout: 45000,
@@ -9,7 +25,7 @@ module.exports = defineConfig({
   forbidOnly: !!process.env.CI,
   reporter: [['list'], ['html', { open: 'never' }], ...(process.env.CI ? [['junit', { outputFile: 'test-results/results.xml' }]] : [])],
   use: {
-    baseURL: process.env.BASE_URL || 'https://bysightalone.blog',
+    baseURL: parsedTarget.href,
     navigationTimeout: 30000,
     actionTimeout: 10000,
     trace: 'retain-on-failure',
